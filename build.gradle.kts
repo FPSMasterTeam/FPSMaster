@@ -4,7 +4,7 @@ plugins {
 }
 
 group = "top.fpsmaster"
-version = "0.2.2"
+version = "0.3.0"
 
 java {
     sourceCompatibility = JavaVersion.VERSION_1_8

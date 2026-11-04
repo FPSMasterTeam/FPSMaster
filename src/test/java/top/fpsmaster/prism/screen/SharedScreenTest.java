@@ -119,8 +119,8 @@ class SharedScreenTest {
         SharedCosmetics gui = new SharedCosmetics();
         CosmeticsTestBridge bridge = new CosmeticsTestBridge();
         gui.draw(new UiFrame(host, Theme.DARK), bridge);
-        assertTrue(host.canvas.has("drawString:Shop"));
-        assertTrue(host.canvas.has("drawString:Owned"));
+        assertFalse(host.canvas.has("drawString:Shop"));
+        assertFalse(host.canvas.has("drawString:Owned"));
         assertTrue(host.canvas.has("drawString:All"));
         assertTrue(host.canvas.has("drawString:Cape"));
         assertTrue(host.canvas.has("drawString:Back"));
@@ -157,16 +157,16 @@ class SharedScreenTest {
     @Test
     void cosmeticsWingSliderFollowsItemScalePolicy() {
         CosmeticsTestBridge bridge = new CosmeticsTestBridge();
-        bridge.wings = new CosmeticsBridge.Item("wings:free", "Classic Wings", "", "wings", "0",
-                true, true, true, 1f, true, 0.7f, 1.3f);
+        bridge.wings = new CosmeticsBridge.Item("wings:free", "Classic Wings", "", "wings",
+                true, true, 1f, true, 0.7f, 1.3f);
         bridge.wingScale = 2f;
         HeadlessHost host = new HeadlessHost(500, 320);
         new SharedCosmetics().draw(new UiFrame(host, Theme.DARK), bridge);
         assertEquals(1.3f, bridge.wingScale, 1e-4f);
         assertTrue(host.canvas.has("drawString:130%"));
 
-        bridge.wings = new CosmeticsBridge.Item("wings:free", "Classic Wings", "", "wings", "0",
-                true, true, true, 0.8f, false, 0.8f, 0.8f);
+        bridge.wings = new CosmeticsBridge.Item("wings:free", "Classic Wings", "", "wings",
+                true, true, 0.8f, false, 0.8f, 0.8f);
         bridge.wingScale = 1.2f;
         host = new HeadlessHost(500, 320);
         new SharedCosmetics().draw(new UiFrame(host, Theme.DARK), bridge);
@@ -175,56 +175,39 @@ class SharedScreenTest {
     }
 
     @Test
-    void cosmeticsShowsSyncStatusOnlyWhenNotOk() {
+    void cosmeticsEquipsLocalItemsWithoutLoginOrPurchase() {
         CosmeticsTestBridge bridge = new CosmeticsTestBridge();
         HeadlessHost host = new HeadlessHost(500, 320);
-        new SharedCosmetics().draw(new UiFrame(host, Theme.DARK), bridge);
-        assertFalse(host.canvas.has("drawString:Sync off"));
-
-        bridge.syncStatus = "unavailable";
-        host = new HeadlessHost(500, 320);
-        new SharedCosmetics().draw(new UiFrame(host, Theme.DARK), bridge);
-        assertTrue(host.canvas.has("drawString:Sync off"));
+        SharedCosmetics gui = new SharedCosmetics();
+        host.input.press(0, 180, 100);
+        gui.draw(new UiFrame(host, Theme.DARK), bridge);
+        host.input.endFrame();
+        host.input.press(0, 440, 290);
+        gui.draw(new UiFrame(host, Theme.DARK), bridge);
+        assertEquals("cape:1", bridge.equippedId);
+        assertFalse(host.canvas.has("drawString:cosmetics.buy"));
+        assertFalse(host.canvas.has("drawString:cosmetics.login.required"));
+        assertFalse(host.canvas.has("drawString:cosmetics.coins"));
     }
 
     @Test
-    void cosmeticsPrefersStatusMessageOverDefaultSyncNotice() {
-        DefaultSyncBridge bridge = new DefaultSyncBridge();
+    void cosmeticsShowsLocalStatusWithoutSyncNotice() {
+        CosmeticsTestBridge bridge = new CosmeticsTestBridge();
+        bridge.statusMessage = "Imported cape";
         HeadlessHost host = new HeadlessHost(500, 320);
         new SharedCosmetics().draw(new UiFrame(host, Theme.DARK), bridge);
-        assertTrue(host.canvas.has("drawString:Sync off"));
-
-        bridge.statusMessage = "Low balance";
-        host = new HeadlessHost(500, 320);
-        new SharedCosmetics().draw(new UiFrame(host, Theme.DARK), bridge);
-        assertTrue(host.canvas.has("drawString:Low balance"));
+        assertTrue(host.canvas.has("drawString:Imported cape"));
         assertFalse(host.canvas.has("drawString:Sync off"));
     }
-
-    /** Leaves syncStatus() unoverridden, so it pins the interface default. */
-    private static final class DefaultSyncBridge implements CosmeticsBridge {
-        String statusMessage = "";
-        public String i18n(String key) {
-            if ("cosmetics.sync.unavailable".equals(key)) return "Sync off";
-            return key;
-        }
-        public String playerName() { return "Steve"; }
-        public String statusMessage() { return statusMessage; }
-        public boolean capeEnabled() { return true; }
-        public void setCapeEnabled(boolean enabled) { }
-        public float wingScale() { return 1f; }
-        public void setWingScale(float scale) { }
-        public void paintPlayerPreview(UiFrame ui, float x, float y, float w, float h, float yaw) { }
-    }
-
     private static final class CosmeticsTestBridge implements CosmeticsBridge {
         float previewYaw;
         String previewedId;
         boolean customFolderOpened;
         float wingScale = 1f;
-        String syncStatus = "ok";
+        String statusMessage = "";
+        String equippedId;
         CosmeticsBridge.Item wings =
-                new CosmeticsBridge.Item("wings:free", "Classic Wings", "", "wings", "0", true, true, true);
+                new CosmeticsBridge.Item("wings:free", "Classic Wings", "", "wings", true, true);
         final List<String> itemPreviewIds = new ArrayList<String>();
         public String i18n(String key) {
             if ("cosmetics.store".equals(key)) return "Shop";
@@ -240,7 +223,7 @@ class SharedScreenTest {
         public List<Item> items() {
             List<Item> items = new ArrayList<Item>();
             items.add(wings);
-            items.add(new Item("cape:1", "Test Cape", "", "cape", "998", false, false, false));
+            items.add(new Item("cape:1", "Test Cape", "", "cape", false, false));
             return items;
         }
         public void previewItem(String id) { previewedId = id; }
@@ -252,7 +235,8 @@ class SharedScreenTest {
         public void setCapeEnabled(boolean enabled) { }
         public float wingScale() { return wingScale; }
         public void setWingScale(float scale) { wingScale = scale; }
-        public String syncStatus() { return syncStatus; }
+        public String statusMessage() { return statusMessage; }
+        public void equipItem(String id) { equippedId = id; }
         public void paintPlayerPreview(UiFrame ui, float x, float y, float w, float h, float yaw) {
             previewYaw = yaw;
         }

@@ -129,12 +129,21 @@ void render(float mouseX, float mouseY) {
 ## 构建与发布
 
 ```bash
-./gradlew publishToMavenLocal -x test   # 本地验证
+./gradlew build test publishToMavenLocal # JDK 21，输出 Java 8 字节码
 ./gradlew test                          # 单测（含 Java2D 黄金对照）
 ```
 
 * `java { sourceCompatibility = 1.8 }`, `options.release = 8`
 * JitPack：`top.fpsmaster:prism:<tag>`，`jitpack.yml` 已配置 `openjdk21` 构建
+
+## 0.3.0 离线 API 迁移
+
+- 删除 `SharedSignIn`、`SignInBridge` 和 `MenuBridge` 的 FPSMaster 账号方法。
+- 饰品全部可装备；删除购买、余额、登录、远程同步状态 API，以及购买弹窗的 `blocking()` / `closeDialog()`。
+- `CosmeticsBridge.Item` 两个构造器均删除 `price`、`owned` 参数和访问器，保留 `equipped`、`builtin` 与缩放策略。
+- 宿主新增语言键 `cosmetics.empty`（没有本地饰品）、`cosmetics.builtin`（内置）；不再绘制商城或已拥有标签。
+- 产物位于 `build/libs/`，Maven 坐标 `top.fpsmaster:prism:0.3.0`。归档宿主应将 jar、sources jar 和 POM 纳入自己的 `vendor/maven`，不要依赖开发机的 Maven 缓存。
+- 已下载构建依赖后可运行 `./gradlew --offline build test`；干净机器首次构建仍需公开 Gradle/JUnit 依赖，不能声称全新 clone 可零缓存离线构建。
 
 ## 从 fpsmaster-ui 迁移
 
