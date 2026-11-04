@@ -22,7 +22,7 @@ import java.util.concurrent.TimeUnit
  *
  * 失败一律抛 [MusicApiException]：网络错误为 [MusicErrorKind.NETWORK]，超过总时限为
  * [MusicErrorKind.TIMEOUT]，响应体超限为 [MusicErrorKind.BAD_RESPONSE]。HTTP 4xx/5xx 不算失败，
- * 照常返回 [Response] 由调用方按状态码处理。
+ * 通常返回 [Response] 由调用方按状态码处理；404/410/5xx 归为 [MusicErrorKind.SERVICE_UNAVAILABLE]。
  */
 open class MusicHttp @JvmOverloads constructor(
     /** 建立 TCP/TLS 连接的超时。 */
@@ -138,6 +138,12 @@ open class MusicHttp @JvmOverloads constructor(
             }
 
             val status = conn.responseCode
+            if (status == 404 || status == 410 || status in 500..599) {
+                throw MusicApiException(
+                    "第三方音乐接口暂不可用（HTTP $status）",
+                    null, MusicErrorKind.SERVICE_UNAVAILABLE, status,
+                )
+            }
             val bytes = readBody(conn, status, deadline)
             // headerFields 的 key 可能含 null（状态行）；过滤掉
             val respHeaders = LinkedHashMap<String, List<String>>()

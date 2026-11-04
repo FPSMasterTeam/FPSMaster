@@ -76,6 +76,19 @@ class MusicHttpTest {
     }
 
     @Test
+    fun `unavailable endpoint exposes a readable typed error`() {
+        serve { out ->
+            out.write("HTTP/1.1 503 Service Unavailable\r\nContent-Length: 0\r\nConnection: close\r\n\r\n".toByteArray())
+            out.flush()
+        }
+        val e = assertFailsWith<MusicApiException> { MusicHttp().get(url) }
+        assertEquals(MusicErrorKind.SERVICE_UNAVAILABLE, e.kind)
+        assertEquals(503, e.platformCode)
+        assertTrue(e.userMessage.contains("第三方音乐接口"))
+        assertTrue(!e.userMessage.contains(url))
+    }
+
+    @Test
     fun `normal response returns body and headers`() {
         serve { out ->
             val body = "{\"ok\":true}".toByteArray(StandardCharsets.UTF_8)

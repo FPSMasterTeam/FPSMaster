@@ -7,7 +7,7 @@ plugins {
 }
 
 group = "top.fpsmaster"
-version = "0.1.2"
+version = "0.1.3"
 
 dependencies {
     // 唯一的第三方运行时依赖：Gson（JSON 解析）。其余全部走 JDK 内置。

@@ -190,6 +190,9 @@ enum class MusicErrorKind {
 
     /** 平台返回了明确的业务错误码。 */
     API_ERROR,
+
+    /** 第三方端点已移除（HTTP 404/410）或暂不可用（HTTP 5xx）。 */
+    SERVICE_UNAVAILABLE,
 }
 
 /**
@@ -203,4 +206,16 @@ class MusicApiException @JvmOverloads constructor(
     cause: Throwable? = null,
     val kind: MusicErrorKind = MusicErrorKind.API_ERROR,
     val platformCode: Int? = null,
-) : RuntimeException(message, cause)
+) : RuntimeException(message, cause) {
+    /** 可直接展示的提示，不包含响应正文、请求 URL 或凭证。宿主也可按 kind 自行本地化。 */
+    val userMessage: String
+        get() = when (kind) {
+            MusicErrorKind.NETWORK -> "无法连接音乐平台，请检查网络后重试。"
+            MusicErrorKind.TIMEOUT -> "音乐平台请求超时，请稍后重试。"
+            MusicErrorKind.NOT_LOGGED_IN -> "音乐平台登录已过期，请重新扫码登录。"
+            MusicErrorKind.RISK_CONTROL -> "音乐平台限制了请求，请稍后重试或完成平台安全验证。"
+            MusicErrorKind.BAD_RESPONSE, MusicErrorKind.SERVICE_UNAVAILABLE ->
+                "第三方音乐接口暂不可用，接口可能已变更或失效，请稍后重试。"
+            MusicErrorKind.API_ERROR -> "音乐平台未能完成请求，请稍后重试。"
+        }
+}

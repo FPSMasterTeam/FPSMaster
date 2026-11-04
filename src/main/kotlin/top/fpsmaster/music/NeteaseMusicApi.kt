@@ -38,7 +38,13 @@ class NeteaseMusicApi(
             "/weapi/cloudsearch/get/web",
             mapOf("s" to keyword, "type" to "1", "limit" to limit.toString(), "offset" to offset.toString(), "total" to "true"),
         )
-        val songs = data.objOrNull("result")?.arrOrNull("songs") ?: return emptyList()
+        val result = data.objOrNull("result")
+            ?: throw MusicApiException("网易云搜索：响应缺少 result", null, MusicErrorKind.BAD_RESPONSE)
+        val songs = result.arrOrNull("songs") ?: if (result.get("songCount").intOrNull() == 0) {
+            return emptyList()
+        } else {
+            throw MusicApiException("网易云搜索：响应缺少 songs", null, MusicErrorKind.BAD_RESPONSE)
+        }
         return songs.mapNotNull { el -> el.asObjOrNull()?.let { runCatching { parseTrack(it) }.getOrNull() } }
     }
 
@@ -54,7 +60,7 @@ class NeteaseMusicApi(
             mapOf("ids" to "[${track.id}]", "level" to level, "encodeType" to "flac"),
         )
         val item = data.arrOrNull("data")?.firstOrNull().asObjOrNull()
-            ?: return SongUrl(null, quality)
+            ?: throw MusicApiException("网易云播放链接：响应缺少歌曲数据", null, MusicErrorKind.BAD_RESPONSE)
         val url = item.get("url").strOrNull()
         val type = item.get("type").strOrNull() ?: ""
         val size = item.get("size").longOrNull() ?: 0
@@ -65,7 +71,7 @@ class NeteaseMusicApi(
             val end = trial.get("end").longOrNull() ?: 0
             SongUrl(url, quality, type, size, isTrial = true, trialStartMs = start * 1000, trialEndMs = end * 1000)
         } else {
-            SongUrl(url, quality, type, size)
+            SongUrl(url, quality, type, size, reason = if (url.isNullOrEmpty()) "歌曲暂无可用链接，可能需要会员或没有版权" else null)
         }
     }
 
@@ -100,7 +106,7 @@ class NeteaseMusicApi(
      * 第二步：轮询二维码状态。返回 [QrLoginState.CONFIRMED] 时，登录 cookie 已写入 [cookie]。
      * 建议每 2~3 秒轮询一次。
      *
-     * 响应无法解析时返回 [QrLoginState.ERROR]；网络失败抛 [MusicApiException]（[MusicErrorKind.NETWORK]/[MusicErrorKind.TIMEOUT]）。
+     * 网络或解析失败抛 [MusicApiException]；宿主应停止轮询并展示 userMessage，不要逐帧重试。
      */
     fun checkQrCode(qr: QrCode): QrLoginState {
         val resp = http.postForm(
@@ -109,12 +115,7 @@ class NeteaseMusicApi(
             headers = baseHeaders(),
             cookies = buildCookies(cookie),
         )
-        val json = try {
-            gson.parseObject(resp.body, "网易云二维码状态")
-        } catch (e: MusicApiException) {
-            MusicLog.warn("网易云二维码状态无法解析: HTTP ${resp.status}")
-            return QrLoginState.ERROR
-        }
+        val json = gson.parseObject(resp.body, "网易云二维码状态")
         return when (json.get("code").intOrNull()) {
             803 -> {
                 captureCookies(resp.setCookies)

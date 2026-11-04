@@ -180,3 +180,13 @@ git tag v0.1.3 && git push origin v0.1.3
 
 - 本库为**独立实现**，依据公开的算法事实（加密步骤、端点、参数）编写，不含任何开源仓库的源码。
 - 逆向接口仅供学习/个人使用，请遵守各平台版权与服务条款。
+
+## 0.1.3 最终版宿主接入
+
+构建 JDK 21，Java 8 字节码。运行 `./gradlew build test publishToMavenLocal`，将 `~/.m2/repository/top/fpsmaster/music-api/0.1.3/` 的 jar、sources jar、POM 纳入宿主 `vendor/maven`（保留相对目录），依赖改为 `top.fpsmaster:music-api:0.1.3`。不需要发布远端 tag/Packages；首次构建仍需要公开 Gradle/Maven 依赖，缓存就绪后支持 `./gradlew --offline build test`。
+
+界面显示 `MusicService.THIRD_PARTY_NOTICE`（依赖第三方音乐接口，可能失效）。捕获 `MusicApiException`，展示 `userMessage` 或按 `kind` 本地化。新增 `SERVICE_UNAVAILABLE`，涵盖端点移除（HTTP 404/410）或服务异常（HTTP 5xx）；`BAD_RESPONSE` 涵盖 HTML/无效 JSON/搜索结构变化。`platformCode` 在 HTTP 失败时为 HTTP 状态码。源码枚举穷尽分支需补新值。
+
+网易云二维码响应解析失败和 QQ 授权失败现在抛分类异常，不再吞掉或在库中输出重复错误日志。宿主收到失败后应停止本次二维码轮询，显示一次提示，等待用户重试；不要逐帧/无限自动重试。搜索、播放、歌词请求必须在后台线程调用并捕获异常。库不进行自动重试，默认日志为空实现。平台业务错误和受版权/会员限制的歌曲与服务失效分开处理。
+
+测试只使用本机 HTTP 服务与模拟平台响应，不代表真实网易云/QQ 登录、版权或风控规则仍可用。真实客户端验收由宿主负责。

@@ -13,6 +13,10 @@ class MusicService(
     val netease: NeteaseMusicApi = NeteaseMusicApi(),
     val qq: QQMusicApi = QQMusicApi(),
 ) {
+    companion object {
+        const val THIRD_PARTY_NOTICE = "依赖第三方音乐接口，可能失效。"
+    }
+
     fun search(source: MusicSource, keyword: String, limit: Int = 30): List<Track> =
         when (source) {
             MusicSource.NETEASE -> netease.search(keyword, limit)

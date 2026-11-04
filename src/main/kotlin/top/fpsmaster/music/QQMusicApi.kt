@@ -70,7 +70,8 @@ class QQMusicApi(
             reqKey = "music.search.SearchCgiService.DoSearchForQQMusicDesktop",
             overrideComm = mapOf("ct" to "6", "cv" to "80600", "tmeAppID" to "qqmusic"),
         )
-        val list = data.objOrNull("body")?.objOrNull("song")?.arrOrNull("list") ?: return emptyList()
+        val list = data.objOrNull("body")?.objOrNull("song")?.arrOrNull("list")
+            ?: throw MusicApiException("QQ 搜索：响应缺少歌曲列表", null, MusicErrorKind.BAD_RESPONSE)
         MusicLog.debug("QQ search: got ${list.size()} 首")
         return parseTracks(list)
     }
@@ -211,8 +212,7 @@ class QQMusicApi(
         val jsonText = resp.body.trim().let {
             if (it.startsWith("{")) it else it.substringAfter('(').substringBeforeLast(')')
         }
-        val json = runCatching { gson.parseObject(jsonText, "QQ 歌词") }.getOrNull()
-            ?: return Lyric("")
+        val json = gson.parseObject(jsonText, "QQ 歌词")
         fun decode(field: String): String? {
             val raw = json.get(field).strOrNull() ?: return null
             if (raw.isBlank()) return null
@@ -302,7 +302,7 @@ class QQMusicApi(
         if (loginSession !== session) return QrLoginState.EXPIRED
         val args = PTUI_CB.find(resp.body)?.groupValues?.get(1)
             ?.let { PTUI_ARG.findAll(it).map { m -> m.groupValues[1] }.toList() }
-            ?: return QrLoginState.ERROR
+            ?: throw MusicApiException("QQ 登录：二维码状态响应异常", null, MusicErrorKind.BAD_RESPONSE)
 
         return when (args.getOrNull(0)) {
             "0" -> {
@@ -318,9 +318,10 @@ class QQMusicApi(
                         musicid = id; musicKey = key
                     }
                     QrLoginState.CONFIRMED
+                } catch (e: MusicApiException) {
+                    throw e
                 } catch (e: Exception) {
-                    MusicLog.error("QQ 授权失败", e)
-                    QrLoginState.ERROR
+                    throw MusicApiException("QQ：授权响应异常", e, MusicErrorKind.BAD_RESPONSE)
                 }
             }
             "67" -> QrLoginState.SCANNED
