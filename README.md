@@ -1,5 +1,10 @@
 # Cadence — 网易云 / QQ 音乐 数据客户端（独立可复用库）
 
+> 归档声明：本项目于 `<停止维护日期>` 停止维护，最终库版本 **0.1.3**。第三方接口可能在归档后失效。
+> 推荐从最终宿主 `vendor/maven/top/fpsmaster/music-api/0.1.3/` 获取 jar、sources jar、POM，
+> 或从本仓库 `final/release` 构建。JitPack 坐标：
+> `com.github.FPSMasterTeam:Cadence:<tag-or-commit>`。本轮未发布 tag，不保证 `v0.1.3` 已存在。
+
 [![build](https://github.com/FPSMasterTeam/Cadence/actions/workflows/build.yml/badge.svg)](https://github.com/FPSMasterTeam/Cadence/actions/workflows/build.yml)
 [![](https://jitpack.io/v/FPSMasterTeam/Cadence.svg)](https://jitpack.io/#FPSMasterTeam/Cadence)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -13,6 +18,25 @@ QQ 音乐的**取数据**能力：搜索、播放直链、歌词（含逐字/翻
 > 从 FPSMaster-Nova 抽取而来。原实现里播放与界面在 CEF webview 的 `<audio>` 完成；本库只保留
 > 后端数据层，拆掉了对 mod 运行时的耦合，并回退到 Java 8 API，可直接用于任何 JVM 项目 / Minecraft mod
 > （含 1.8.9 Forge / Fabric）。
+
+## 构建、运行与目录
+
+使用 **JDK 21** 运行 Gradle，输出 Java 8 字节码：
+
+```bash
+./gradlew --no-daemon --max-workers=2 build test publishToMavenLocal
+./gradlew --offline --no-daemon --max-workers=2 build test
+```
+
+离线命令需要 wrapper、Kotlin 插件与依赖已缓存；干净机器首次构建需要公共依赖网络。
+这是数据客户端库，没有独立应用入口。宿主提供 Kotlin 标准库、Gson、后台线程和播放器。
+
+- `src/main/kotlin/top/fpsmaster/music/`：门面、平台客户端、模型及 crypto/http/lyric/store。
+- `src/test/`：歌词、协议与本机 HTTP 测试，不访问真实平台账号。
+- `.github/workflows/`：构建检查；`build/libs/`：生成的 jar。
+
+详见 [架构](docs/ARCHITECTURE.md)、[Fork 指南](docs/FORKING.md)、
+[已知问题](KNOWN_ISSUES.md) 和 [更新记录](CHANGELOG.md)。
 
 ## 依赖
 
@@ -110,6 +134,7 @@ store.setQq(music.qq.musicid, music.qq.musicKey)
 | `RISK_CONTROL` | 网易云 -460/-461/-462/405：风控、需验证、操作频繁 | 提示稍后再试 |
 | `NETWORK` / `TIMEOUT` | 连接失败 / 超过单次请求总时限（默认 30 秒） | 「重试」按钮 |
 | `BAD_RESPONSE` | 非 JSON、空 body、结构不符、响应体超过上限 | 显示错误信息 |
+| `SERVICE_UNAVAILABLE` | HTTP 404/410/5xx，端点已移除或暂不可用 | 显示 userMessage，等待用户重试 |
 | `API_ERROR` | 其它业务错误码 | 显示错误信息 |
 
 `netease.getLoginUid()` 在 cookie 失效时返回 `null`，可用来校验持久化回来的登录态。
@@ -138,22 +163,19 @@ MusicLog.logger = object : MusicLogger {
 
 ## 引用（JitPack）
 
-本库由 [JitPack](https://jitpack.io/#FPSMasterTeam/Cadence) 托管，**不需要**本地构建或发布：
+可通过 [JitPack](https://jitpack.io/#FPSMasterTeam/Cadence) 从实际存在的 tag 或 commit 构建；
+最终分发推荐 vendor，不依赖 JitPack 服务长期可用：
 
 ```kotlin
 repositories { maven("https://jitpack.io") }
-dependencies { implementation("com.github.FPSMasterTeam:Cadence:v0.1.2") }
+dependencies { implementation("com.github.FPSMasterTeam:Cadence:<tag-or-commit>") }
 ```
 
 版本号就是 git tag（带 `v` 前缀）。JitPack 会在首次拉取时按 `jitpack.yml` 现场构建并把坐标
 重写成 `com.github.FPSMasterTeam:Cadence:<tag>`（源码包名仍是 `top.fpsmaster.music.*`，
 本地 `publishToMavenLocal` 的坐标仍是 `top.fpsmaster:music-api`）。
 
-**发新版**：改 `build.gradle.kts` 里的 `version` → 提交 → 打 tag 并推送，即可被引用：
-
-```bash
-git tag v0.1.3 && git push origin v0.1.3
-```
+Fork 后的发布与坐标替换见 [FORKING](docs/FORKING.md)。归档收尾没有创建或发布新 tag。
 
 已知消费方：**FPSMaster-Edge**（1.8.9 / Forge，shadow 进 jar）、**FPSMaster-Nova**
 （Fabric 多版本，bundle 进 jar）。两边都不打传递依赖——gson 由 MC 提供，kotlin-stdlib 各自单独引。
