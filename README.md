@@ -1,10 +1,36 @@
 # Prism
 
+> 归档声明：本项目于 `<停止维护日期>` 停止维护，最终库版本 **0.3.0**。不再承诺修复或更新。
+> 推荐从最终宿主的 `vendor/maven/top/fpsmaster/prism/0.3.0/` 获取 jar、sources jar、POM，
+> 或从本仓库 `final/release` 构建。JitPack 坐标为
+> `com.github.FPSMasterTeam:fpsmaster-prism:<tag-or-commit>`，需要使用实际存在的引用；
+> 本轮未发布 tag，不能假设 `0.3.0` 已在 JitPack 可用。
+
 > Minecraft-free immediate-mode GUI scaffold for the FPSMaster family.
 
 Prism 是 FPSMaster 自研的轻量 immediate-mode UI 脚手架 —— 零 Minecraft / LWJGL / Fabric / Forge 依赖，以 `UiHost + Canvas` 抽象同时支撑 **跨版本** 与 **跨加载器**。
 
 它被 `FPSMaster Edge (1.8.9)` 与 `FPSMaster Nova (1.19.2–1.21.11, Stonecutter)` 共用：同一套 `Shared*` 屏幕与 `Chrome` 组件，在两个客户端各自实现 `UiHost` 即可渲染。
+
+## 构建、运行与目录
+
+使用 **JDK 21** 运行 Gradle，输出 Java 8 字节码：
+
+```bash
+./gradlew --no-daemon --max-workers=2 build test publishToMavenLocal
+./gradlew --offline --no-daemon --max-workers=2 build test
+```
+
+`--offline` 需要 Gradle wrapper 与测试依赖已缓存，不支持干净机器零缓存离线构建。
+这是库，没有独立游戏入口；宿主实现 `UiHost/Canvas` 后驱动屏幕，单测可无游戏运行。
+
+- `src/main/java/top/fpsmaster/prism/`：画布、输入、组件与共享屏幕。
+- `src/test/`：无头交互与 Java2D 绘制测试。
+- `docs/`：架构、fork 指南与图标资料；`prototypes/`、`tools/`：原型及开发工具。
+- `build/libs/`：构建产物（非源码）。
+
+详见 [架构](docs/ARCHITECTURE.md)、[Fork 指南](docs/FORKING.md)、
+[已知问题](KNOWN_ISSUES.md) 和 [更新记录](CHANGELOG.md)。
 
 ```
 [Shared Screens / Widgets]          Prism (this repo)
@@ -61,14 +87,14 @@ top.fpsmaster.prism.icon     GlyphIcons
 repositories { maven("https://jitpack.io") }
 
 dependencies {
-    implementation("com.github.FPSMasterTeam:fpsmaster-prism:0.1.0")
-    // 或本地 Maven：top.fpsmaster:prism:0.1.0
+    implementation("com.github.FPSMasterTeam:fpsmaster-prism:<tag-or-commit>")
+    // 或 vendor / 本地 Maven：top.fpsmaster:prism:0.3.0
 }
 ```
 
 ```gradle
 // Gradle (Edge/Nova 已内置)
-implementation("top.fpsmaster:prism:0.1.0")
+implementation("top.fpsmaster:prism:0.3.0")
 ```
 
 ### 2. 实现 UiHost
@@ -134,7 +160,7 @@ void render(float mouseX, float mouseY) {
 ```
 
 * `java { sourceCompatibility = 1.8 }`, `options.release = 8`
-* JitPack：`top.fpsmaster:prism:<tag>`，`jitpack.yml` 已配置 `openjdk21` 构建
+* JitPack：`com.github.FPSMasterTeam:fpsmaster-prism:<tag-or-commit>`，`jitpack.yml` 已配置 `openjdk21` 构建
 
 ## 0.3.0 离线 API 迁移
 
