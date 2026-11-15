@@ -1,6 +1,6 @@
 # Cadence — 网易云 / QQ 音乐 数据客户端（独立可复用库）
 
-> 归档声明：本项目于 `<停止维护日期>` 停止维护，最终库版本 **0.1.3**。第三方接口可能在归档后失效。
+> 归档声明：本项目于 2026-12-31 停止维护，最终库版本 **0.1.3**。第三方接口可能在归档后失效。
 > 推荐从最终宿主 `vendor/maven/top/fpsmaster/music-api/0.1.3/` 获取 jar、sources jar、POM，
 > 或从本仓库 `final/release` 构建。JitPack 坐标：
 > `com.github.FPSMasterTeam:Cadence:<tag-or-commit>`。本轮未发布 tag，不保证 `v0.1.3` 已存在。
