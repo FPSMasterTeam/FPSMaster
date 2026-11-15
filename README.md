@@ -1,6 +1,6 @@
 # Prism
 
-> 归档声明：本项目于 `<停止维护日期>` 停止维护，最终库版本 **0.3.0**。不再承诺修复或更新。
+> 归档声明：本项目于 2026-12-31 停止维护，最终库版本 **0.3.0**。不再承诺修复或更新。
 > 推荐从最终宿主的 `vendor/maven/top/fpsmaster/prism/0.3.0/` 获取 jar、sources jar、POM，
 > 或从本仓库 `final/release` 构建。JitPack 坐标为
 > `com.github.FPSMasterTeam:fpsmaster-prism:<tag-or-commit>`，需要使用实际存在的引用；
