@@ -33,7 +33,7 @@ QQ 音乐的**取数据**能力：搜索、播放直链、歌词（含逐字/翻
 
 - `src/main/kotlin/top/fpsmaster/music/`：门面、平台客户端、模型及 crypto/http/lyric/store。
 - `src/test/`：歌词、协议与本机 HTTP 测试，不访问真实平台账号。
-- `.github/workflows/`：构建检查；`build/libs/`：生成的 jar。
+- `build/libs/`：生成的 jar。
 
 详见 [架构](docs/ARCHITECTURE.md)、[Fork 指南](docs/FORKING.md)、
 [已知问题](KNOWN_ISSUES.md) 和 [更新记录](CHANGELOG.md)。
