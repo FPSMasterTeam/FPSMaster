@@ -1,0 +1,28 @@
+/target/
+/.DS_Store
+*.exe
+/FPSMaster-Extreme.zip
+/dist/
+/references/*
+!/references/README.md
+*.log
+/local_server/
+/local_assets/
+/main/
+CLAUDE.md
+
+# Runtime artifacts
+fpsmaster_options.txt
+fpsmaster_worlds.json
+logs/
+
+# Machine-local Claude Code config (settings.local.json, etc.)
+/.claude/
+.cursor/
+.cursor
+.idea/
+*.DS_Store
+docs/knowledge/
+
+.codegraph/
+resourcepacks/*.zip

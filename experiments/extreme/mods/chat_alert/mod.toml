@@ -1,0 +1,8 @@
+id = "chat_alert"
+version = "1.0.0"
+tier = "js"
+api = "^0.3"
+entry = "main.js"
+capabilities = ["hud", "sound", "read_player"]
+name = "Chat Keyword Alert"
+description = "Pings and flashes a banner when a watched keyword appears in chat."
