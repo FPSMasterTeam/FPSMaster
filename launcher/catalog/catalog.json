@@ -1,0 +1,132 @@
+{
+  "schema": 1,
+  "revision": 3,
+  "generatedAt": "2026-11-15T16:48:42+00:00",
+  "clients": [
+    {
+      "channel": "release",
+      "versionType": "EDGE",
+      "versionName": "2.0.0",
+      "gameVersion": null,
+      "artifactSourceType": "external_url",
+      "downloadUrl": "https://github.com/FPSMasterTeam/FPSMaster-Edge/releases/download/v2.0.0/FPSMaster-2.0.0.jar",
+      "fileSize": 16033530,
+      "checksum": "2094a60c73e52e37abda041d556d5abc27d12115c0b1da339a015e6908dd55ec",
+      "recommended": true,
+      "changelog": null,
+      "aotDownloadUrl": "https://github.com/FPSMasterTeam/FPSMaster-Edge/releases/download/v2.0.0/fpsmaster-edge-aot-2.0.0.zip",
+      "aotFileSize": 15515355,
+      "aotChecksum": "cd3ffca065214eeb6d121449fe5de26878e6c018e8b0689a2275ce7d43438b21"
+    },
+    {
+      "channel": "release",
+      "versionType": "NOVA",
+      "versionName": "1.0.0",
+      "gameVersion": "1.19.2",
+      "artifactSourceType": "external_url",
+      "downloadUrl": "https://github.com/FPSMasterTeam/FPSMaster-Nova/releases/download/v1.0.0/fpsmaster-nova-1.19.2-1.0.0.jar",
+      "fileSize": 16725385,
+      "checksum": "03361e427059e3d44d16ce17406774c453b8586be678cc9b7b585a9a273ba643",
+      "recommended": false,
+      "changelog": null
+    },
+    {
+      "channel": "release",
+      "versionType": "NOVA",
+      "versionName": "1.0.0",
+      "gameVersion": "1.20.1",
+      "artifactSourceType": "external_url",
+      "downloadUrl": "https://github.com/FPSMasterTeam/FPSMaster-Nova/releases/download/v1.0.0/fpsmaster-nova-1.20.1-1.0.0.jar",
+      "fileSize": 16723334,
+      "checksum": "3aae4600d72b5d8c286b8c724a070b6f2caa4fdc90e013d7b97e51afdad2f9f8",
+      "recommended": false,
+      "changelog": null
+    },
+    {
+      "channel": "release",
+      "versionType": "NOVA",
+      "versionName": "1.0.0",
+      "gameVersion": "1.21.1",
+      "artifactSourceType": "external_url",
+      "downloadUrl": "https://github.com/FPSMasterTeam/FPSMaster-Nova/releases/download/v1.0.0/fpsmaster-nova-1.21.1-1.0.0.jar",
+      "fileSize": 16725322,
+      "checksum": "337ac3871b1d51b51886dd0472897601f0479f05371b160eca31a81abec06a1d",
+      "recommended": false,
+      "changelog": null
+    },
+    {
+      "channel": "release",
+      "versionType": "NOVA",
+      "versionName": "1.0.0",
+      "gameVersion": "1.21.8",
+      "artifactSourceType": "external_url",
+      "downloadUrl": "https://github.com/FPSMasterTeam/FPSMaster-Nova/releases/download/v1.0.0/fpsmaster-nova-1.21.8-1.0.0.jar",
+      "fileSize": 16754646,
+      "checksum": "bcc385991472a2aa9965f665ee6a00cccd00d2a4e7ca3261899c2c822c3780e6",
+      "recommended": false,
+      "changelog": null
+    },
+    {
+      "channel": "release",
+      "versionType": "NOVA",
+      "versionName": "1.0.0",
+      "gameVersion": "1.21.11",
+      "artifactSourceType": "external_url",
+      "downloadUrl": "https://github.com/FPSMasterTeam/FPSMaster-Nova/releases/download/v1.0.0/fpsmaster-nova-1.21.11-1.0.0.jar",
+      "fileSize": 16760327,
+      "checksum": "958fbe3b9b0230dd013fb3a4b11e2a69eb44b5cb6c1ab54a259829bc988034e0",
+      "recommended": true,
+      "changelog": null
+    },
+    {
+      "channel": "release",
+      "versionType": "NOVA",
+      "versionName": "1.0.0",
+      "gameVersion": "26.2",
+      "artifactSourceType": "external_url",
+      "downloadUrl": "https://github.com/FPSMasterTeam/FPSMaster-Nova/releases/download/v1.0.0/fpsmaster-nova-26.2-1.0.0.jar",
+      "fileSize": 16587146,
+      "checksum": "573fb393d94332c06ae5b2741eec462bf36e524f60f8a8e6c7d554e73123d83d",
+      "recommended": false,
+      "changelog": null
+    }
+  ],
+  "launcher": [
+    {
+      "version": "1.0.0",
+      "target": "windows-x86_64",
+      "downloadUrl": "https://github.com/FPSMasterTeam/FPSMaster-Launcher/releases/download/v1.0.0/FPSMaster.Launcher_1.0.0_x64-setup.exe",
+      "fileSize": 6145972,
+      "checksum": "2073cd4c27709b7a252fc989a439de191f1331f37dddc9cd75f618519bee328f",
+      "mandatory": false,
+      "notes": null
+    },
+    {
+      "version": "1.0.0",
+      "target": "windows-x86_64-win7",
+      "downloadUrl": "https://github.com/FPSMasterTeam/FPSMaster-Launcher/releases/download/v1.0.0/FPSMaster.Launcher.Win7_1.0.0_x64-setup.exe",
+      "fileSize": 185849963,
+      "checksum": "4efd2f92d3f87809f1a8a148a475c9acbd6f52f16d6c178df5894ecc523c3d86",
+      "mandatory": false,
+      "notes": null
+    },
+    {
+      "version": "1.0.0",
+      "target": "linux-x86_64",
+      "downloadUrl": "https://github.com/FPSMasterTeam/FPSMaster-Launcher/releases/download/v1.0.0/FPSMaster.Launcher_1.0.0_amd64.deb",
+      "fileSize": 10078158,
+      "checksum": "2b6a9682b718dde635d4fb7c508f282d3ac277cadac0b0711ae110df6d11a37c",
+      "mandatory": false,
+      "notes": null
+    },
+    {
+      "version": "1.0.0",
+      "target": "macos-aarch64",
+      "downloadUrl": "https://github.com/FPSMasterTeam/FPSMaster-Launcher/releases/download/v1.0.0/FPSMaster.Launcher_1.0.0_aarch64.dmg",
+      "fileSize": 8876958,
+      "checksum": "405b3599956c7ed9e09ea83aacb5e36139e74cfe034571bcca45705cf79ac503",
+      "mandatory": false,
+      "notes": null
+    }
+  ]
+}

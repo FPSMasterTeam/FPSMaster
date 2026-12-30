@@ -1,0 +1,25 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "launcher-default",
+  "description": "IPC and window permissions for the launcher UI and runtime monitor windows. The Microsoft OAuth window (label minecraft-auth-*) intentionally has no capabilities so the embedded login page cannot reach launcher IPC.",
+  "windows": ["main", "runtime-monitor-*"],
+  "permissions": [
+    "core:default",
+    "dialog:default",
+    "core:window:allow-get-all-windows",
+    "core:window:allow-create",
+    "core:window:allow-hide",
+    "core:window:allow-show",
+    "core:window:allow-close",
+    "core:window:allow-destroy",
+    "core:window:allow-minimize",
+    "core:window:allow-is-visible",
+    "core:window:allow-toggle-maximize",
+    "core:window:allow-is-maximized",
+    "core:window:allow-start-dragging",
+    "core:window:allow-internal-toggle-maximize",
+    "core:window:allow-set-focus",
+    "core:webview:allow-get-all-webviews",
+    "core:webview:allow-create-webview-window"
+  ]
+}
