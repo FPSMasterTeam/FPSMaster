@@ -42,7 +42,7 @@
 ./gradlew :1.21.11:remapJar    # 构建 jar → versions/1.21.11/build/libs/
 ./gradlew :1.21.11:build       # 完整构建（含 remap + sources）
 
-# 共享库（mcef-nova / Prism / music-api）全部从 vendor/maven 解析，无需 GitHub Token
+# mcef-nova 和 Prism 来自 vendor/maven，Cadence 来自 ../vendor/maven，无需 GitHub Token
 ```
 
 ### 🧩 支持版本

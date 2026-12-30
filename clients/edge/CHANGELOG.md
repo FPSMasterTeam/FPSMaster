@@ -1,5 +1,10 @@
 # 变更记录
 
+## 未发布
+
+- Forge 与免 Forge 的 AOT 运行包均改用和 Nova 相同的 Cadence 0.1.3。构建不再需要手动安装音乐库。
+- 音乐服务不可用时显示本地化提示。扫码请求失败后停止轮询，刷新或关闭后忽略旧请求的回调。
+
 ## 2.0.0（最终版，停止维护日期：2026-12-31）
 
 停止维护前的最后一个版本，分支 `final/release`。客户端不再依赖任何 FPSMaster 服务器。
@@ -17,7 +22,7 @@
 ### 变更
 
 - 饰品改为纯本地且全部免费：内置龙翼，以及 `config/fpsmaster/cosmetics/` 下的自定义贴图。饰品只显示在自己身上。说明见 [docs/cosmetics.md](docs/cosmetics.md)。
-- Prism 升级到 0.3.0，与 music-api 0.1.3 一起从 `vendor/maven` 解析。
+- Prism 升级到 0.3.0，从 `vendor/maven` 解析。发布包实际包含 Cadence 0.1.2。
 - 启动时关闭 Forge 自带的版本检查，客户端不再发出更新检查请求。
 - `mcmod.info` 主页改为 GitHub。
 

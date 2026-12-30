@@ -30,7 +30,7 @@ FPSMaster Edge 是免费的 Minecraft **PvP 客户端**，本仓库实现为 **F
 
 ### 开发
 
-首次构建请按[合仓构建指南](../../BUILDING.md#edge)准备 Cadence 0.1.2。
+[源码构建](../../BUILDING.md#edge)直接使用仓库内的 Cadence 0.1.3，无需安装到本地 Maven。此改动尚未发布。
 
 如果你想参与到开发中，请查看以下注意事项：
  - 文档总览见 [docs/README.md](docs/README.md)。

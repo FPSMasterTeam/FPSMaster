@@ -69,6 +69,13 @@ sourceSets.main {
 
 repositories {
     maven { url = uri("vendor/maven"); content { includeModule("top.fpsmaster", "prism") } }
+    // Cadence is shared by both clients. Never shadow it with a developer's Maven Local build.
+    exclusiveContent {
+        forRepository {
+            maven { url = uri(rootProject.file("../vendor/maven")) }
+        }
+        filter { includeModule("top.fpsmaster", "music-api") }
+    }
     mavenLocal()
     mavenCentral()
     maven("https://jitpack.io")
@@ -114,9 +121,8 @@ dependencies {
     shadowImpl("top.fpsmaster:prism:0.3.0")
 
     // 音乐能力：Cadence 数据客户端（网易云/QQ 搜索/直链/歌词/歌单/登录）。
-    // 0.1.2 还没有发到 JitPack（没有 tag），先从 mavenLocal 取（Cadence 仓库 publishToMavenLocal）。
     // gson 由 MC classpath 提供，故不传递依赖；Kotlin 运行时单独引入。
-    shadowImpl("top.fpsmaster:music-api:0.1.2") {
+    shadowImpl("top.fpsmaster:music-api:0.1.3") {
         isTransitive = false
     }
     shadowImpl("org.jetbrains.kotlin:kotlin-stdlib:2.4.0") {

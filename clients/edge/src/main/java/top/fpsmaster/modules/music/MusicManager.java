@@ -111,6 +111,8 @@ public class MusicManager {
     private final top.fpsmaster.modules.music.smtc.SmtcMusicBridge smtcBridge;
 
     // 二维码登录轮询
+    // 主线程递增。刷新或关闭后，忽略仍在网络线程中的旧二维码和回调。
+    private int qrRequest;
     private volatile Thread qrThread;
     private volatile QrCode qrCode;
     private volatile QrLoginState qrState = null;
@@ -223,11 +225,12 @@ public class MusicManager {
     }
 
     public void setSource(MusicSource s) {
+        if (source != s) stopQrLogin();
         this.source = s;
     }
 
     public void toggleSource() {
-        this.source = (source == MusicSource.NETEASE) ? MusicSource.QQ : MusicSource.NETEASE;
+        setSource(source == MusicSource.NETEASE ? MusicSource.QQ : MusicSource.NETEASE);
     }
 
     public boolean isLoggedIn() {
@@ -320,7 +323,7 @@ public class MusicManager {
                     requireNeteaseLogin();
                     Long uid = service.getNetease().getLoginUid();
                     if (uid == null) {
-                        // Cadence 0.1.2：cookie 失效时 getLoginUid 返回 null。
+                        // Cadence：cookie 失效时 getLoginUid 返回 null。
                         expireLogin(MusicSource.NETEASE);
                         throw new MusicApiException("netease cookie expired", null, MusicErrorKind.NOT_LOGGED_IN);
                     }
@@ -412,7 +415,7 @@ public class MusicManager {
                     post(new Runnable() {
                         @Override
                         public void run() {
-                            status = "加载失败: " + e.getMessage();
+                            if (current == track) status = MusicErrors.describe(e, FPSMaster.i18n);
                         }
                     });
                 }
@@ -503,72 +506,62 @@ public class MusicManager {
     public void startQrLogin(final Cb<QrLoginState> onUpdate) {
         stopQrLogin();
         final MusicSource s = source;
-        qrState = null;
-        qrCode = null;
-        NET.submit(new Callable<Object>() {
-            @Override
-            public Object call() {
-                try {
-                    final QrCode qr = service.createQrCode(s);
-                    qrCode = qr;
-                    Thread poll = new Thread(new Runnable() {
-                        @Override
-                        public void run() {
-                            pollQr(s, qr, onUpdate);
-                        }
-                    }, "FPSMaster-Music-QR");
-                    poll.setDaemon(true);
-                    qrThread = poll;
-                    poll.start();
-                    post(new Runnable() {
-                        @Override
-                        public void run() {
-                            if (onUpdate != null) onUpdate.done(QrLoginState.WAITING, null);
-                        }
-                    });
-                } catch (final Throwable e) {
-                    post(new Runnable() {
-                        @Override
-                        public void run() {
-                            if (onUpdate != null) onUpdate.done(QrLoginState.ERROR, e);
-                        }
-                    });
-                }
-                return null;
+        final int request = qrRequest;
+        runAsync(() -> service.createQrCode(s), (qr, error) -> {
+            if (request != qrRequest) return;
+            if (error != null) {
+                qrState = QrLoginState.ERROR;
+                if (onUpdate != null) onUpdate.done(qrState, error);
+                return;
             }
+            qrCode = qr;
+            qrState = QrLoginState.WAITING;
+            Thread poll = new Thread(() -> pollQr(s, qr, onUpdate), "FPSMaster-Music-QR");
+            poll.setDaemon(true);
+            qrThread = poll;
+            poll.start();
+            if (onUpdate != null) onUpdate.done(qrState, null);
         });
     }
 
-    private void pollQr(MusicSource s, QrCode qr, final Cb<QrLoginState> onUpdate) {
+    private void pollQr(MusicSource s, QrCode qr, Cb<QrLoginState> onUpdate) {
         Thread self = Thread.currentThread();
-        for (int i = 0; i < 90; i++) { // 最多轮询 ~3 分钟
+        for (int i = 0; i < 90; i++) {
             if (qrThread != self) return;
             try {
                 Thread.sleep(2500);
             } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
                 return;
             }
             if (qrThread != self) return;
-            final QrLoginState st;
+            final QrLoginState state;
             try {
-                st = service.checkQrCode(s, qr);
-            } catch (Throwable e) {
-                continue;
-            }
-            qrState = st;
-            if (st == QrLoginState.CONFIRMED) {
-                onQrConfirmed(s);
-            }
-            post(new Runnable() {
-                @Override
-                public void run() {
-                    if (onUpdate != null) onUpdate.done(st, null);
-                }
-            });
-            if (st == QrLoginState.CONFIRMED || st == QrLoginState.EXPIRED || st == QrLoginState.ERROR) {
+                state = service.checkQrCode(s, qr);
+            } catch (RuntimeException error) {
+                // Cadence 0.1.3 将接口失效和无效授权响应作为异常返回。等待用户主动刷新。
+                postQrResult(self, QrLoginState.ERROR, error, onUpdate);
                 return;
             }
+            if (qrThread != self) return;
+            if (state == QrLoginState.CONFIRMED) onQrConfirmed(s);
+            postQrResult(self, state, null, onUpdate);
+            if (state != QrLoginState.WAITING && state != QrLoginState.SCANNED) return;
         }
+        postQrResult(self, QrLoginState.EXPIRED, null, onUpdate);
+    }
+
+    private void postQrResult(Thread poll, QrLoginState state, Throwable error,
+                              Cb<QrLoginState> onUpdate) {
+        post(() -> {
+            if (qrThread != poll) return;
+            qrState = state;
+            if (state != QrLoginState.WAITING && state != QrLoginState.SCANNED) {
+                qrThread = null;
+                qrCode = null;
+            }
+            if (onUpdate != null) onUpdate.done(state, error);
+        });
     }
 
     private void onQrConfirmed(MusicSource s) {
@@ -595,6 +588,9 @@ public class MusicManager {
     }
 
     public void stopQrLogin() {
+        qrRequest++;
+        qrCode = null;
+        qrState = null;
         Thread t = qrThread;
         qrThread = null;
         if (t != null) t.interrupt();

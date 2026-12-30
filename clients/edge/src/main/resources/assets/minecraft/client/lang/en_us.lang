@@ -1276,6 +1276,7 @@ music.error.network=Network error, check your connection and retry
 music.error.timeout=The request timed out, please retry later
 music.error.notloggedin=Your login has expired, please log in again
 music.error.risk=Too many requests or blocked by the platform, please retry later
+music.error.service_unavailable=Music service unavailable. Try again later.
 music.error.badresponse=The music platform returned unreadable data
 music.error.api=The music platform returned an error: %s
 music.error.unknown=Failed to load: %s

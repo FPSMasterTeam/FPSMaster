@@ -34,7 +34,7 @@ FPSMaster Nova 是 Fabric 客户端模组，用 Stonecutter 从同一份源码�
 | mcef-nova 1.0.3 | 与 Minecraft 解耦的 CEF 浏览器 | LGPL-2.1 |
 | music-api 0.1.3 | 网易云、QQ 音乐数据 | MIT |
 
-三个库都放在 `vendor/maven/`，构建时不需要访问私有仓库。
+Cadence 位于 `clients/vendor/maven/`，其余两个库位于 `clients/nova/vendor/maven/`，构建时不需要访问私有仓库。
 
 ## 网络
 

@@ -44,4 +44,4 @@ Extreme is a research prototype. It never reached a playable release and is excl
 
 [Build instructions and source history](BUILDING.md) · [Module licenses](LICENSES.md)
 
-Each module keeps its own build tools and license. Start in the module directory. Edge needs the older Cadence 0.1.2 from this repository’s history, while Nova ships its dependencies under `vendor/maven`.
+Each module keeps its own build tools and license. Start in the module directory. Source builds of Edge and Nova bundle the same [Cadence 0.1.3](clients/vendor/maven/top/fpsmaster/music-api/0.1.3/). The published Edge 2.0.0 downloads predate this change.

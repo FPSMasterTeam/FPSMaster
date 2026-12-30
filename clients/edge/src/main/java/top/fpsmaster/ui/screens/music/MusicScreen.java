@@ -7,6 +7,7 @@ import top.fpsmaster.FPSMaster;
 import top.fpsmaster.features.impl.interfaces.LyricsDisplay;
 import top.fpsmaster.modules.config.ConfigProfileUtils;
 import top.fpsmaster.modules.logger.ClientLogger;
+import top.fpsmaster.modules.music.MusicErrors;
 import top.fpsmaster.modules.music.MusicManager;
 import top.fpsmaster.modules.music.MusicTextures;
 import top.fpsmaster.music.Lyric;
@@ -110,7 +111,7 @@ public class MusicScreen extends ScaledGuiScreen {
         boolean needLogin = error instanceof MusicApiException
                 && ((MusicApiException) error).getKind() == MusicErrorKind.NOT_LOGGED_IN;
         MusicBridge.ListState state = needLogin ? MusicBridge.ListState.NEED_LOGIN : MusicBridge.ListState.ERROR;
-        String reason = needLogin ? "" : describe(error);
+        String reason = needLogin ? "" : MusicErrors.describe(error, FPSMaster.i18n);
         if (!needLogin) {
             ClientLogger.warn("Music list request failed: " + error);
         }
@@ -120,29 +121,6 @@ public class MusicScreen extends ScaledGuiScreen {
         } else {
             playlistsState = state;
             playlistsError = reason;
-        }
-    }
-
-    /** User-facing reason for a failed request, by Cadence's error kind rather than its English message. */
-    private static String describe(Throwable error) {
-        if (!(error instanceof MusicApiException)) {
-            return String.format(FPSMaster.i18n.get("music.error.unknown"), error.getClass().getSimpleName());
-        }
-        MusicApiException api = (MusicApiException) error;
-        switch (api.getKind()) {
-            case NETWORK:
-                return FPSMaster.i18n.get("music.error.network");
-            case TIMEOUT:
-                return FPSMaster.i18n.get("music.error.timeout");
-            case NOT_LOGGED_IN:
-                return FPSMaster.i18n.get("music.error.notloggedin");
-            case RISK_CONTROL:
-                return FPSMaster.i18n.get("music.error.risk");
-            case BAD_RESPONSE:
-                return FPSMaster.i18n.get("music.error.badresponse");
-            default:
-                Integer code = api.getPlatformCode();
-                return String.format(FPSMaster.i18n.get("music.error.api"), code == null ? "?" : String.valueOf(code));
         }
     }
 
@@ -278,7 +256,8 @@ public class MusicScreen extends ScaledGuiScreen {
             music.startQrLogin(new MusicManager.Cb<QrLoginState>() {
                 @Override
                 public void done(QrLoginState state, Throwable error) {
-                    if (error != null || state == QrLoginState.ERROR) loginStatus = i18n("music.login.status.failed");
+                    if (error != null) loginStatus = MusicErrors.describe(error, FPSMaster.i18n);
+                    else if (state == QrLoginState.ERROR) loginStatus = i18n("music.login.status.failed");
                     else if (state == QrLoginState.WAITING) loginStatus = i18n("music.login.status.waiting");
                     else if (state == QrLoginState.SCANNED) loginStatus = i18n("music.login.status.scanned");
                     else if (state == QrLoginState.CONFIRMED) loginStatus = i18n("music.login.status.ok");

@@ -10,7 +10,7 @@
 ./gradlew :1.21.11:remapJar                # 产物在 versions/1.21.11/build/libs/
 ```
 
-共享库从 `vendor/maven/` 解析。Gradle 发行版、Minecraft、Fabric 等公开依赖和游戏资源首次构建时需要联网下载。真机验收方法见 [VERIFY_RUNCLIENT.md](VERIFY_RUNCLIENT.md)。
+Cadence 从 `../vendor/maven/` 解析，Prism 和 mcef-nova 从 `vendor/maven/` 解析。Gradle 发行版、Minecraft、Fabric 等公开依赖和游戏资源首次构建时需要联网下载。真机验收方法见 [VERIFY_RUNCLIENT.md](VERIFY_RUNCLIENT.md)。
 
 ## 需要替换的标识
 
