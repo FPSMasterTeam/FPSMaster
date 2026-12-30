@@ -1,58 +1,32 @@
-# 静态发布目录（catalog）
+# 启动器发布清单
 
-FPSMaster 后端关停后，启动器不再通过 `/api/v1/launcher/releases/available`（需要 FPSMaster 账号）
-获取可安装的客户端版本，也不再通过 `/api/v1/launcher/app-update` 检查自身更新。两件事都改为读取本目录的
-`catalog.json`。
+## 手动发布顺序
 
-## 启动器如何读取
+1. 准备 Edge 2.0.0 的 Forge JAR 和 Nova 1.0.0 的 6 个 Fabric JAR。Nova 对应 1.19.2、1.20.1、1.21.1、1.21.8、1.21.11 和 26.2。当前清单锁定 GitHub 最终版的原始文件。重新编译或修改包后，用实际上传文件重新生成清单再构建启动器。
+2. 在 [Modrinth](https://modrinth.com/mod/fpsmaster) 项目 `EYsVyax4` 和 [CurseForge](https://www.curseforge.com/minecraft/mc-mods/fpsmaster) 项目 `1081006` 上传字节相同的 JAR。两边均选 **Release**，标好对应 Minecraft 版本和加载器，允许启动器下载。等待文件公开可用。
+3. 在 `launcher/` 运行下列检查。第一条验证内置清单，第二条使用真实平台接口，分别下载两边的文件到临时目录并核对长度和 SHA-256。两条命令均不发布文件。第二条可从环境变量 `CURSEFORGE_API_KEY` 读取自己的密钥，未配置时使用启动器现有设置。
 
-实现见 `tauri-app/src-tauri/src/catalog.rs`。
-
-1. **内置副本**：编译时把 `catalog.json` 打进启动器，断网的全新安装也能用。
-2. **远程副本**：并行请求 GitHub raw 和 jsDelivr 镜像，首个有效结果生效，单源超时 6 秒，双源均无响应时最坏约 6 秒，这样发布之后仍然可以修正目录。
-3. **本地缓存**：最近一次成功拿到的远程副本，存放在应用数据目录的 `catalog-cache.json`。
-
-三者中有效且 `revision` 最大的那份生效。校验规则：
-- `downloadUrl` 必须是 https；
-- `checksum` 必须是 64 位 sha256；
-- Nova 条目必须带 `gameVersion`；
-- 只保留 EDGE 和 NOVA；
-- 启动器更新一律视为非强制。
-
-校验不通过的条目会被丢弃；整份不可用时，回退到内置副本。
-
-远程刷新在后台任务中运行，不阻塞主界面与本地实例列表渲染。已就绪实例启动先检查本地文件，
-不等远程 catalog；需要安装/修复的预设操作可能等待刷新。自动刷新没有可见的 loading 提示，
-也没有“跳过/强制内置”的 UI。成功或失败都会写 30 分钟 TTL 标记（成功即缓存文件本身，
-失败是 `catalog-fetch.failed` 空文件），TTL 内的重复解析直接跳过网络，因此单次运行里
-启动检查与页面触发只会请求一次，断网重启也不会每个页面都重新等待。
-不要将后台请求用时与“窗口卡住”混为一谈，实际交互仍需 GUI 验收。
-
-本地故障注入检查（不访问生产，仅隔离源码副本替换 catalog URL；数值为串行实现时实测，
-并行后双源无响应上界约为单源超时 6 秒加少量调度余量）：
-404 约 182ms、200 但无效 JSON 约 145ms、双源无响应约 12131ms；
-三者均不覆盖本地 catalog，最终保留内置副本或 revision 更高的已有缓存。
-HTTPS CONNECT 在代理层返回 404 只属于传输失败，不等同于源站返回 HTTP 404；
-无效 JSON 及源站 404 不应通过篡改加密流量伪造。
-
-## 如何更新
-
-1. 把产物上传到对应仓库的 GitHub Release。
-2. 用本地的同一份文件运行生成脚本（脚本会计算 sha256），`--revision` 必须比当前值大：
-
-```bash
-python3 catalog/build_catalog.py --revision 2 --edge-version 2.0.0 --nova-version 1.0.0 --launcher-version 1.0.0 \
-  --client edge=dist/FPSMaster-Edge-2.0.0.jar@https://github.com/FPSMasterTeam/FPSMaster-Edge/releases/download/v2.0.0/FPSMaster-Edge-2.0.0.jar \
-  --edge-aot dist/fpsmaster-edge-aot-2.0.0.zip@https://github.com/FPSMasterTeam/FPSMaster-Edge/releases/download/v2.0.0/fpsmaster-edge-aot-2.0.0.zip \
-  --client nova:1.21.11=dist/fpsmaster-nova-1.21.11-1.0.0.jar@https://github.com/FPSMasterTeam/FPSMaster-Nova/releases/download/v1.0.0/fpsmaster-nova-1.21.11-1.0.0.jar \
-  --launcher windows-x86_64=dist/FPSMaster-Launcher_1.0.0_x64-setup.exe@https://github.com/FPSMasterTeam/FPSMaster-Launcher/releases/download/v1.0.0/FPSMaster-Launcher_1.0.0_x64-setup.exe \
-  --recommended-nova 1.21.11
+```sh
+cd tauri-app/src-tauri
+cargo test --locked platform_mods
+cargo test --locked platform_mods::tests::verify_published_clients -- --ignored --exact --nocapture
 ```
 
-`--edge-version` 与 `--nova-version` 分别指定产品版本，没有全局兜底：列了某个产品的条目就必须给对应版本参数，防止 Edge/Nova 最终版本号被误填成同一个值。
-上面文件名和 Release URL 是示例，必须按真实最终资产核对，运行命令本身不会上传或发布。
+4. 确认 14 项均输出 `verified` 后再打包启动器。若出现 404、项目或标签不匹配、无授权下载地址、文件摘要不一致，先核对平台发布状态和本地文件。不要仅按版本号选择文件。Nova 旧 Beta 的版本数字可能高于最终版。
 
-3. 运行 `cargo test catalog`。其中 `bundled_catalog_is_valid` 会拒绝不可用的目录。
-4. 提交到 `master` 后，已安装的启动器下次启动就会拿到新目录。
+## 运行方式
 
-> 当前 `catalog.json` 为最终版目录（revision 3）：Edge 2.0.0（含免 Forge 包）、Nova 1.0.0 六个游戏版本，以及启动器 1.0.0 的 Windows、Windows 7、Linux、macOS 安装包。
+- 预设列表和文件摘要编译进启动器，读取列表不联网。已就绪的实例和手动导入的本地包沿用原流程。
+- 需要下载时，先用 `platformSha1` 查询 Modrinth，失败后按项目、游戏版本、加载器和同一摘要查询 CurseForge。只使用平台返回的正式文件地址。任一平台的文件通过长度和 `checksum`（SHA-256）校验即可安装。两个来源都失败时报告错误，不自动改装 Beta 或其他 JAR。
+- GitHub 的 `downloadUrl` 留给旧启动器和官网。新版预设 JAR 不从该地址下载。Edge 免 Forge 的 AOT ZIP 和四种启动器安装文件仍用原有 HTTPS 地址。
+- 仅启动器自更新继续从内置、缓存、GitHub raw / jsDelivr 目录中选取有效且 `revision` 最大的一份。更新远程清单不会改变新版启动器内置的 JAR 摘要。
+
+## 更新内置清单
+
+只要沿用目前 7 个发行文件，就无需修改清单，也无需提前知道平台生成的文件 ID。若更换任何一个 JAR，请用真实产物生成清单。以下命令从包含全部 7 个 JAR 的目录读入现有文件名，保留 AOT 和启动器条目以及旧版所需的 URL，输出到独立文件供核对。请在 `launcher/` 执行。
+
+```sh
+python3 catalog/build_catalog.py --revision 4 --mods-directory /path/to/release --out catalog/next.json
+```
+
+检查文件大小和摘要后，用结果替换本地 `catalog/catalog.json`，重新运行上面的检查再构建。若更换版本号、文件名、旧版地址或推荐版本，请使用 `python3 catalog/build_catalog.py --help` 中的显式参数重新生成完整清单。每次发布远程目录都应递增 `revision`，确认链接实际内容和摘要一致，保留旧启动器依赖的原文件。脚本只生成本地文件。

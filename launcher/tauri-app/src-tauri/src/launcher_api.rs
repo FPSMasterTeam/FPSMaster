@@ -32,6 +32,9 @@ pub struct LauncherVersion {
     pub artifact_source_type: Option<String>,
     #[serde(rename = "downloadUrl")]
     pub download_url: String,
+    // Used for platform lookup only. The final download still requires SHA-256.
+    #[serde(rename = "platformSha1", default)]
+    pub platform_sha1: Option<String>,
     // Optional Forge-free AOT zip for Edge (launcher installs under versions/<id>/aot/).
     #[serde(rename = "aotDownloadUrl", default)]
     pub aot_download_url: Option<String>,

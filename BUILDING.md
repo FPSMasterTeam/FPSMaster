@@ -36,7 +36,7 @@ Use Node.js 22.18+ with npm for the TypeScript tests, a Rust toolchain and [Taur
 (cd docs && npm ci && npm run docs:build)
 ```
 
-The [launcher guide](launcher/README.md) covers platform-specific installers. The [catalog](launcher/catalog/catalog.json) references the original GitHub release assets. Existing launchers also read updates from the original Launcher repository. Preserve those URLs when maintaining a mirror.
+The [launcher guide](launcher/README.md) covers platform-specific installers. This build resolves the seven preset JARs through Modrinth and CurseForge. Follow the [publication checks](launcher/catalog/README.md) before packaging it. Preserve the GitHub URLs for older launchers, Edge AOT and installer updates.
 
 ## Source history
 

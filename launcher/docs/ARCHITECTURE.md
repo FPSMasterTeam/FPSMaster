@@ -5,7 +5,8 @@
 ## Rust 命令层（`tauri-app/src-tauri/src/`）
 
 - `main.rs`：Tauri 命令入口与实例/运行时管理。IPC 命令、JDK 管理、离线就绪校验（`get_offline_launch_readiness`）、客户端包安装与本地 jar 导入、自定义 JVM/窗口参数注入（`apply_custom_launch_options`）。
-- `catalog.rs`：静态发布目录。内置副本、远程副本（GitHub raw / jsDelivr，每次请求 6 秒超时）、本地缓存三者取 `revision` 最大且校验通过者；条目校验失败即丢弃。
+- `catalog.rs` 提供编译时内置的客户端清单。仅启动器自更新从内置副本、GitHub raw / jsDelivr 和本地缓存中选择有效且 `revision` 最大的一份。
+- `platform_mods.rs` 在确需安装预设 JAR 时按摘要向 Modrinth 查询，失败后查 CurseForge。只接受指定项目、游戏版本、加载器和正式发行文件，下载后核对内置 SHA-256 与大小。
 - `downloader.rs`：统一下载器。`.part` 续传（If-Range/校验和保护）、大文件 Range 分段与分段重试、指数退避、候选源故障转移、镜像健康度排序；连接失败类错误不对同一源退避重试，保证断网快速失败。每读空闲 30 秒超时，避免无限卡住。
 - `minecraft_core.rs`：启动核心。版本 JSON 解析与继承、库/资源解析与补齐、natives 隔离解压、原版与 Edge AOT 启动计划构建。离线模式（`VanillaLaunchRequest.offline`）下不解析下载源、不下载日志配置，仅用本地缓存，缺文件立即报错。
 - `microsoft_auth.rs`：Microsoft 正版登录（授权码 + PKCE / 设备码），公开客户端，无 client secret。client id 可被环境变量覆盖，见 `docs/FORKING.md`。
