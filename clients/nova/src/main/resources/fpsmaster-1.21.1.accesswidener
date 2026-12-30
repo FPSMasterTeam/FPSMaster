@@ -1,0 +1,15 @@
+accessWidener	v1	named
+
+# 1.21.1 access widener. Shares the legacy (1.20.1) render bridge, but renderNameTag gained a
+# tickDelta float in 1.21 so the five-arg 1.20.1 widener entry does not resolve here.
+
+
+# Sprint reads the bound sprint key directly; on 1.21.5+ this is done via the IKeyMapping mixin
+# accessor, which is excluded from the minimal legacy build.
+accessible field net/minecraft/client/KeyMapping key Lcom/mojang/blaze3d/platform/InputConstants$Key;
+
+# 1.19.2 has no Minecraft.getFps(); the FPS HUD reads the private static `fps` field directly.
+accessible field net/minecraft/client/Minecraft fps I
+
+# LevelTag health nametag: 1.21 renderNameTag is protected and takes tickDelta.
+accessible method net/minecraft/client/renderer/entity/EntityRenderer renderNameTag (Lnet/minecraft/world/entity/Entity;Lnet/minecraft/network/chat/Component;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;IF)V

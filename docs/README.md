@@ -1,20 +1,22 @@
-# FPSMaster Edge 文档
+# FPSMaster Docs
 
-本仓库是 **Forge 1.8.9** 客户端。较新版本见 [FPSMaster-Nova](https://github.com/FPSMasterTeam/FPSMaster-Nova)。
+FPSMaster 公开文档站，基于 [VitePress](https://vitepress.dev) 构建。
 
-## 开发必读
+## 本地预览
 
-| 文档 | 内容 |
-|------|------|
-| [环境配置](development_environment.md) | JDK、IDEA、wrapper、Apple Silicon |
-| [开发教程](development_tutorial.md) | Module / HUD Trait / Mixin / 命令 / 配置 |
-| [代码规范](code_standards.md) | 风格、日志、PR 约定 |
-| [UI 图标](icons/README.md) | SVG → PNG 烘焙 |
+从主仓进入 `docs/`。需要 Node.js 20 及以上。最终版本信息以[主仓说明](../README.zh-CN.md)为准。
 
-仓库根目录的 `README.md`、`AGENTS.md`、`CLAUDE.md` 分别给人、通用 agent、Claude Code 用。
+```bash
+npm ci
+npm run docs:dev      # 启动开发服务器
+npm run docs:build    # 构建静态站点
+npm run docs:preview  # 本地预览构建产物
+```
 
-## 性能归档（非 backlog）
+## 构建
 
-2026-07～08 的性能 campaign 材料在 [`performance/`](performance/)。**默认不要当成待办清单**；要接着做性能工作时再从 [`performance/index.md`](performance/index.md) 读起。
+运行 `npm run docs:build` 后，静态文件位于 `docs/.vitepress/dist/`。合仓后保留原有的 `/Docs/` 路径，原站点的部署工作流仅作历史参考。
 
-跑测脚本与场景仍在仓库根的 `benchmark/`（结果目录 gitignore）。
+## 许可证
+
+本仓库以 Apache-2.0 许可证发布，见 [LICENSE](LICENSE)。

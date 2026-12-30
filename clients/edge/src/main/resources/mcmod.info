@@ -1,0 +1,18 @@
+[
+  {
+    "modid": "${modid}",
+    "name": "FPSMaster Mod",
+    "description": "FPSMaster PVP Client.",
+    "version": "${version}",
+    "mcversion": "${mcversion}",
+	"url": "https://github.com/FPSMasterTeam/FPSMaster-Edge",
+	"updateUrl": "",
+	"authorList": [
+	  "SuperSkidder"
+	],
+	"credits": "",
+	"logoFile": "assets/fpsmaster/textures/icon.png",
+	"screenshots": [],
+	"dependencies": []
+  }
+]

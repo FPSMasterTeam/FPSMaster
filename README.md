@@ -1,54 +1,47 @@
-<div align="center">
-<p>
-    <img width="200" src="/pictures/logo.png">
+<p align="center">
+  <img src="clients/edge/pictures/logo.png" width="88" alt="FPSMaster">
 </p>
 
-[官方网站](https://fpsmaster.top) |
-[BiliBili](https://space.bilibili.com/628246693)
-</div>
+# FPSMaster
 
-# FPSMaster Edge
+**English** · [简体中文](README.zh-CN.md) · [Modrinth](https://modrinth.com/mod/fpsmaster)
 
-FPSMaster Edge 是免费的 Minecraft **PvP 客户端**，本仓库实现为 **Forge 1.8.9** 模组。
+FPSMaster brings a customizable HUD, replay tools and rendering options to Minecraft Java Edition. Edge targets Forge 1.8.9. Nova uses one Kotlin and Java codebase to support six Fabric versions. The desktop launcher installs either client.
 
-较新的 Minecraft 版本请看 [FPSMaster-Nova](https://github.com/FPSMasterTeam/FPSMaster-Nova)；启动器与账号体系见生态内其它仓库。
+## Downloads
 
-<div align="center">
+| Edition | Platform | Final release |
+| --- | --- | --- |
+| [Launcher](launcher/) | Windows x64 including Windows 7, Linux x64, macOS on Apple silicon | [1.0.0](https://github.com/FPSMasterTeam/FPSMaster-Launcher/releases/tag/v1.0.0) |
+| [Edge](clients/edge/) | Forge · 1.8.9 | [2.0.0](https://github.com/FPSMasterTeam/FPSMaster/releases/tag/v2.0.0) |
+| [Nova](clients/nova/) | Fabric · 1.19.2, 1.20.1, 1.21.1, 1.21.8, 1.21.11, 26.2 | [1.0.0](https://github.com/FPSMasterTeam/FPSMaster-Nova/releases/tag/v1.0.0) |
 
-[![Build](https://img.shields.io/github/actions/workflow/status/FPSMasterTeam/FPSMaster-Edge/ci-release.yml?style=for-the-badge&logo=github&label=Build)](https://github.com/FPSMasterTeam/FPSMaster-Edge/actions)
-[![Modrinth 下载](https://img.shields.io/modrinth/dt/fpsmaster?style=for-the-badge&logo=modrinth&logoColor=white&label=Modrinth%20下载&color=00AF5C)](https://modrinth.com/mod/fpsmaster)
-[![CurseForge 下载](https://img.shields.io/curseforge/dt/1081006?style=for-the-badge&logo=curseforge&logoColor=white&label=CurseForge%20下载&color=F16436)](https://www.curseforge.com/minecraft/mc-mods/fpsmaster)
+Maintenance ends on December 31, 2026. The final clients work without an FPSMaster account. Download links point to the original release assets.
 
-[![支持版本](https://img.shields.io/badge/支持版本-1.8.9-1bd96a?style=for-the-badge)](https://modrinth.com/mod/fpsmaster/versions)
-[![Stars](https://img.shields.io/github/stars/FPSMasterTeam/FPSMaster-Edge?style=for-the-badge&logo=github&label=Stars&color=FFD400)](https://github.com/FPSMasterTeam/FPSMaster-Edge)
-[![许可证](https://img.shields.io/github/license/FPSMasterTeam/FPSMaster-Edge?style=for-the-badge&label=许可证&color=blue)](LICENSE)
-[![官方网站](https://img.shields.io/website?url=https%3A%2F%2Ffpsmaster.top&style=for-the-badge&label=官方网站&color=5865F2)](https://fpsmaster.top)
+<p>
+  <img src="clients/edge/docs/prototypes/shots-impl/final-mainmenu.png" width="49%" alt="Edge main menu preview">
+  <img src="clients/edge/docs/prototypes/shots-impl/final-clickgui.png" width="49%" alt="Edge module settings preview">
+</p>
 
-</div>
+*Edge interface previews from the 1.0.2 beta.*
 
-### 开发
-如果你想参与到开发中，请查看以下注意事项：
- - 文档总览见 [docs/README.md](docs/README.md)。
- - 查看我们的[代码规范](docs/code_standards.md)了解如何编写符合我们要求的代码。
- - 查看我们的[环境配置](docs/development_environment.md)了解如何配置开发环境。
- - 查看我们的[开发指南](docs/development_tutorial.md)了解如何使用我们的模块系统、配置系统等，并完成你的需求。
+## Inside the repository
 
- 如果您希望参与到开发中，欢迎您加入开发者群聊：1097885201（只要您有参与的意愿，无论是否有代码贡献，都可以加入）
+| Module | What it does | Stack |
+| --- | --- | --- |
+| [Edge](clients/edge/) | HUD, replays and rendering for 1.8.9 | Java, Forge, Mixin |
+| [Nova](clients/nova/) | Shares features across six game versions | Kotlin, Java, Fabric, Stonecutter |
+| [Launcher](launcher/) | Installs loaders, manages instances and starts the game | Rust, Tauri, React, TypeScript |
+| [Extreme](experiments/extreme/) | Explores a native renderer and a protocol 47 implementation | Rust, wgpu, WGSL |
+| [Prism](libs/prism/) | Shares UI components between Edge and Nova | Java 8 |
+| [Cadence](libs/cadence/) | Fetches music metadata and synchronized lyrics | Kotlin |
+| [mcef-nova](libs/mcef-nova/) | Embeds Chromium in Nova | Java, CEF |
+| [Documentation](docs/) | Player and developer guides in Chinese | VitePress |
 
-## 开源许可证
-本项目采用 GPL-3.0 许可证。详情请参阅 [LICENSE](LICENSE) 文件。
+Extreme is a research prototype. It never reached a playable release and is excluded from the final launcher.
 
-![Alt](https://repobeats.axiom.co/api/embed/7d755c063aa9a34d74edb7045541e8bfe6e09b89.svg "Repobeats analytics image")
+## Building and licensing
 
-## 引用与致谢
+[Build instructions and source history](BUILDING.md) · [Module licenses](LICENSES.md)
 
-事件系统现为仓库内自研 `EventDispatcher`。早期设计曾参考 [eventbus](https://github.com/therealbush/eventbus) 的思路。
-
-## 致谢
-本项目的部分性能优化方向参考了 [Patcher](https://github.com/Sk1erLLC/Patcher) 与 OptiFine
-所公开的思路（实体遮挡裁剪、粒子视锥裁剪、模型批处理、字符串渲染缓存等）。
-
-需要说明的是：Patcher 采用 CC BY-NC-SA 4.0 许可证，与本项目的 GPL-3.0 **不兼容**
-（NC 条款属于 GPL 禁止的附加限制，SA 条款要求衍生作品沿用 BY-NC-SA）。因此本项目
-不包含来自 Patcher 的代码 —— 相关功能均为依据 OpenGL 规范与公开算法描述独立实现，
-思路可以借鉴，代码不可复制。
+Each module keeps its own build tools and license. Start in the module directory. Edge needs the older Cadence 0.1.2 from this repository’s history, while Nova ships its dependencies under `vendor/maven`.

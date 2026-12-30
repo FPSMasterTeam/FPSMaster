@@ -1,0 +1,98 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.github.FPSMasterTeam",
+    "module": "mcef-nova",
+    "version": "1.0.3",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.2.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 17,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "com.squareup.okhttp3",
+          "module": "okhttp",
+          "version": {
+            "requires": "4.12.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "mcef-nova-1.0.3.jar",
+          "url": "mcef-nova-1.0.3.jar",
+          "size": 260911,
+          "sha512": "87ec597debb35cfe80cb0a4b8eb66976388fb7ae2a6849644c70b2227360bb5c6f516abd3c8977a2744ff3587ca53644b392d556d9d0309203ba4f9ca93a0248",
+          "sha256": "bc64d96b7268696753d63e73369b10fddeea8babba14c8ef886efded7c419859",
+          "sha1": "655fe21bb6e10b142ea5ba832b1c28cda3fffa74",
+          "md5": "efc4778e2b95077dc056f9bbc3155d86"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 17,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "com.squareup.okhttp3",
+          "module": "okhttp",
+          "version": {
+            "requires": "4.12.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "mcef-nova-1.0.3.jar",
+          "url": "mcef-nova-1.0.3.jar",
+          "size": 260911,
+          "sha512": "87ec597debb35cfe80cb0a4b8eb66976388fb7ae2a6849644c70b2227360bb5c6f516abd3c8977a2744ff3587ca53644b392d556d9d0309203ba4f9ca93a0248",
+          "sha256": "bc64d96b7268696753d63e73369b10fddeea8babba14c8ef886efded7c419859",
+          "sha1": "655fe21bb6e10b142ea5ba832b1c28cda3fffa74",
+          "md5": "efc4778e2b95077dc056f9bbc3155d86"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "mcef-nova-1.0.3-sources.jar",
+          "url": "mcef-nova-1.0.3-sources.jar",
+          "size": 220031,
+          "sha512": "b9e2082e9117a9532da796b773bfbbd62e797b20b548c7f9bd8566b9a0934896d0277ff4254b928fa2de21cd7360f8efd8f3623406e267b12b2c9e1b832f5dc0",
+          "sha256": "5d8953c349f38095d47c472f15dd7b651b2061ee5514d2c13ecf8ff206acadf3",
+          "sha1": "b575f3fee79ed6478eeb96820629162fc184dfed",
+          "md5": "1e79deb7556aceda2fc8b4c47924dda4"
+        }
+      ]
+    }
+  ]
+}
