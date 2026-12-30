@@ -9039,6 +9039,17 @@ fn install_zulu_jre_archive(
     })
 }
 
+fn is_safe_jre_symlink_target(target: &Path) -> bool {
+    use std::path::Component;
+
+    // Require portable relative tar paths, even when reading Windows paths on Unix.
+    !target.as_os_str().is_empty()
+        && !target.to_string_lossy().contains(['\\', ':'])
+        && target
+            .components()
+            .all(|part| matches!(part, Component::Normal(_) | Component::CurDir))
+}
+
 fn extract_tar_gz_into(archive_path: &Path, dest: &Path) -> Result<(), String> {
     let file = fs::File::open(archive_path)
         .map_err(|e| format!("Failed opening archive {}: {e}", archive_path.display()))?;
@@ -9077,7 +9088,18 @@ fn extract_tar_gz_into(archive_path: &Path, dest: &Path) -> Result<(), String> {
         }
         let mut entry =
             entry.map_err(|e| format!("Failed reading JRE archive entry {entry_count}: {e}"))?;
-        if entry.header().entry_type() == tar::EntryType::Directory {
+        let kind = entry.header().entry_type();
+        if kind.is_symlink() {
+            // unpack_in checks the entry path, but a symlink has a separate target.
+            // Read the effective name, including GNU long-link and PAX overrides.
+            let target = entry
+                .link_name()
+                .map_err(|e| format!("Invalid JRE symlink target at entry {entry_count}: {e}"))?;
+            if !target.as_deref().is_some_and(is_safe_jre_symlink_target) {
+                return Err(format!("Unsafe JRE symlink target at entry {entry_count}"));
+            }
+        }
+        if kind == tar::EntryType::Directory {
             directories.push(entry);
         } else {
             entry
@@ -10212,6 +10234,64 @@ mod tests {
     use std::io::Write;
     use std::path::Path;
     use std::time::{SystemTime, UNIX_EPOCH};
+
+    #[test]
+    fn jre_symlink_targets_must_be_portable_relative_paths() {
+        for target in [
+            "",
+            "/lib",
+            "../lib",
+            "dir/../lib",
+            r"..\lib",
+            "C:/lib",
+            r"\\host\lib",
+        ] {
+            assert!(
+                !super::is_safe_jre_symlink_target(Path::new(target)),
+                "{target}"
+            );
+        }
+        assert!(super::is_safe_jre_symlink_target(Path::new("./lib/java")));
+    }
+
+    fn write_jre_symlink_archive(path: &Path, target: &str) {
+        let file = fs::File::create(path).unwrap();
+        let gzip = flate2::write::GzEncoder::new(file, flate2::Compression::fast());
+        let mut archive = tar::Builder::new(gzip);
+        let mut header = tar::Header::new_gnu();
+        header.set_entry_type(tar::EntryType::Symlink);
+        header.set_size(0);
+        header.set_mode(0o777);
+        archive.append_link(&mut header, "java", target).unwrap();
+        archive.into_inner().unwrap().finish().unwrap();
+    }
+
+    #[test]
+    fn jre_tar_rejects_unsafe_targets_before_creating_links() {
+        let temp = tempfile::tempdir().unwrap();
+        let path = temp.path().join("jdk.tar.gz");
+        let dest = temp.path().join("runtime");
+        for target in ["../outside".to_string(), format!("/{}", "x".repeat(120))] {
+            write_jre_symlink_archive(&path, &target);
+            let error = super::extract_tar_gz_into(&path, &dest).unwrap_err();
+            assert!(error.contains("Unsafe JRE symlink target"), "{error}");
+            assert!(fs::symlink_metadata(dest.join("java")).is_err());
+        }
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn jre_tar_keeps_relative_symlinks() {
+        let temp = tempfile::tempdir().unwrap();
+        let path = temp.path().join("jdk.tar.gz");
+        let dest = temp.path().join("runtime");
+        write_jre_symlink_archive(&path, "bin/java");
+        super::extract_tar_gz_into(&path, &dest).unwrap();
+        assert_eq!(
+            fs::read_link(dest.join("java")).unwrap(),
+            Path::new("bin/java")
+        );
+    }
 
     #[test]
     fn instance_jvm_and_window_options_are_inserted_without_shell_splitting() {
