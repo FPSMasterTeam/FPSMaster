@@ -19,7 +19,7 @@ Apple Silicon 上运行客户端时，使用 x86_64 JDK 8，并通过 Rosetta �
 
 ## 导入 IntelliJ IDEA
 
-1. 克隆 [FPSMaster](https://github.com/FPSMasterTeam/FPSMaster)，按[构建指南](https://github.com/FPSMasterTeam/FPSMaster/blob/main/BUILDING.md#edge)准备 Cadence 0.1.2。
+1. 克隆 [FPSMaster](https://github.com/FPSMasterTeam/FPSMaster)，按[构建指南](https://github.com/FPSMasterTeam/FPSMaster/blob/main/BUILDING.md#edge)构建，Cadence 0.1.3 已随仓库提供。
 2. 用 IntelliJ IDEA 打开`clients/edge` 目录并链接 `build.gradle.kts`。
 3. 将 Gradle JVM 设为 JDK 17 或 21。
 4. 在`clients/edge` 目录生成运行配置：

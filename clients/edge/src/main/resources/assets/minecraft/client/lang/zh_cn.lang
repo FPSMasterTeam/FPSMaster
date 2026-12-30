@@ -1274,6 +1274,7 @@ music.error.network=网络连接失败，请检查网络后重试
 music.error.timeout=请求超时，请稍后重试
 music.error.notloggedin=登录已失效，请重新登录
 music.error.risk=操作过于频繁或触发平台风控，请稍后再试
+music.error.service_unavailable=音乐平台服务暂不可用，请稍后再试
 music.error.badresponse=音乐平台返回了无法识别的数据
 music.error.api=音乐平台返回错误：%s
 music.error.unknown=加载失败：%s

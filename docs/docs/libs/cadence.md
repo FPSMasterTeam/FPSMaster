@@ -8,22 +8,19 @@ Cadence 只取数据，不播放音频，也不提供界面。`SongUrl.url` 应�
 
 ## 引入
 
-Edge 使用 0.1.2，Nova 使用 0.1.3。构建方式见[主仓说明](https://github.com/FPSMasterTeam/FPSMaster/blob/main/BUILDING.md)。以下是历史版本 `v0.1.1` 的 JitPack 示例。
+Edge 和 Nova 的源码构建都从 `clients/vendor/maven` 加载 `top.fpsmaster:music-api:0.1.3`。两个客户端只允许从该目录解析 Cadence，不需要本地 Maven 缓存。构建步骤见[主仓说明](https://github.com/FPSMasterTeam/FPSMaster/blob/main/BUILDING.md)。
+
+独立项目可以把该目录复制到项目的 `vendor/maven` 后使用下列配置。
 
 ```kotlin
 repositories {
-    maven("https://jitpack.io")
+    maven { url = uri("vendor/maven") }
+    mavenCentral()
 }
 
 dependencies {
-    implementation("com.github.FPSMasterTeam:Cadence:v0.1.1")
+    implementation("top.fpsmaster:music-api:0.1.3")
 }
-```
-
-源码包名仍是 `top.fpsmaster.music.*`。本地 `publishToMavenLocal` 使用另一组坐标：
-
-```text
-top.fpsmaster:music-api:0.1.1
 ```
 
 库本身输出 Java 8 字节码。运行时还需要 Kotlin 标准库和 Gson；正常的 Gradle 依赖解析会带入它们。若宿主关闭传递依赖或将 Cadence 打进自己的 jar，需要自行保证这两个运行时依赖存在。

@@ -1,7 +1,7 @@
 # Cadence — 网易云 / QQ 音乐 数据客户端（独立可复用库）
 
 > 归档声明：本项目于 2026-12-31 停止维护，最终库版本 **0.1.3**。第三方接口可能在归档后失效。
-> 推荐从最终宿主 `vendor/maven/top/fpsmaster/music-api/0.1.3/` 获取 jar、sources jar、POM，
+> 推荐从[两个客户端共享的 Maven 目录](../../clients/vendor/maven/top/fpsmaster/music-api/0.1.3/) 获取 jar、sources jar、POM，
 > 或从当前目录构建。JitPack 坐标：
 > `com.github.FPSMasterTeam:Cadence:<tag-or-commit>`。本轮未发布 tag，不保证 `v0.1.3` 已存在。
 
@@ -204,7 +204,7 @@ Fork 后的发布与坐标替换见 [FORKING](docs/FORKING.md)。归档收尾没
 
 ## 0.1.3 最终版宿主接入
 
-构建 JDK 21，Java 8 字节码。运行 `./gradlew build test publishToMavenLocal`，将 `~/.m2/repository/top/fpsmaster/music-api/0.1.3/` 的 jar、sources jar、POM 纳入宿主 `vendor/maven`（保留相对目录），依赖改为 `top.fpsmaster:music-api:0.1.3`。不需要发布远端 tag/Packages；首次构建仍需要公开 Gradle/Maven 依赖，缓存就绪后支持 `./gradlew --offline build test`。
+构建 JDK 21，Java 8 字节码。运行 `./gradlew build test publishToMavenLocal`，将 `~/.m2/repository/top/fpsmaster/music-api/0.1.3/` 的 jar、sources jar、POM 和 .module 纳入 `clients/vendor/maven`（保留相对目录），依赖改为 `top.fpsmaster:music-api:0.1.3`。不需要发布远端 tag/Packages；首次构建仍需要公开 Gradle/Maven 依赖，缓存就绪后支持 `./gradlew --offline build test`。
 
 界面显示 `MusicService.THIRD_PARTY_NOTICE`（依赖第三方音乐接口，可能失效）。捕获 `MusicApiException`，展示 `userMessage` 或按 `kind` 本地化。新增 `SERVICE_UNAVAILABLE`，涵盖端点移除（HTTP 404/410）或服务异常（HTTP 5xx）；`BAD_RESPONSE` 涵盖 HTML/无效 JSON/搜索结构变化。`platformCode` 在 HTTP 失败时为 HTTP 状态码。源码枚举穷尽分支需补新值。
 

@@ -173,8 +173,15 @@ repositories {
     // Loom adds the essential maven repositories to download Minecraft and libraries from automatically.
     // See https://docs.gradle.org/current/userguide/declaring_repositories.html
     // for more information about repositories.
-    mavenLocal() // local iteration on mcef-nova / Prism / Cadence (./gradlew publishToMavenLocal there)
-    // mcef-nova, Prism and Cadence (music-api) are resolved from this checked-in copy, so the build
+    // Cadence is shared by both clients. Never shadow it with a developer's Maven Local build.
+    exclusiveContent {
+        forRepository {
+            maven { url = uri(rootProject.file("../vendor/maven")) }
+        }
+        filter { includeModule("top.fpsmaster", "music-api") }
+    }
+    mavenLocal() // local iteration on mcef-nova / Prism (./gradlew publishToMavenLocal there)
+    // mcef-nova and Prism are resolved from this checked-in copy, so the build
     // needs no credentials and keeps working after the project is archived. To bump one: build the
     // matching tag of its repository and copy the jar, sources jar, pom and Gradle module file here.
     maven { url = uri("${rootDir}/vendor/maven") }
@@ -287,9 +294,10 @@ dependencies {
     }
 
     implementation("com.google.code.gson:gson:2.14.0")
-    // Cadence：网易云/QQ 音乐数据客户端（原 top.fpsmaster.web.music 抽出），从 vendor/maven 解析。
+    // Cadence：网易云/QQ 音乐数据客户端（原 top.fpsmaster.web.music 抽出），从 clients/vendor/maven 解析。
     // 纯 JDK + gson 实现，不含 net.minecraft，故无需 Loom remap。
-    implementation("top.fpsmaster:music-api:0.1.3")
+    val cadence = "top.fpsmaster:music-api:0.1.3"
+    implementation(cadence)
     implementation("com.googlecode.soundlibs:mp3spi:1.9.5.4")
     implementation("top.fpsmaster:prism:0.3.0")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0")
@@ -306,7 +314,7 @@ dependencies {
     bundledRuntime("io.github.vlouboos:standaloneevent-common:1.6")
     // 只打 Cadence 自己的类：它的两个传递依赖 kotlin-stdlib（上面已 bundle）与 gson（MC 自带）
     // 都已在运行时就位，transitive 打进来只会重复/覆盖。
-    bundledRuntime("top.fpsmaster:music-api:0.1.3") { isTransitive = false }
+    bundledRuntime(cadence) { isTransitive = false }
     bundledRuntime("com.googlecode.soundlibs:mp3spi:1.9.5.4")
     bundledRuntime("top.fpsmaster:prism:0.3.0")
     testImplementation(kotlin("test"))

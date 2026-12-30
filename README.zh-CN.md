@@ -44,4 +44,4 @@ Extreme 是研究原型，未达到可游玩状态，最终版启动器不提供
 
 [构建步骤与代码来源](BUILDING.md) · [各模块许可证](LICENSES.md)
 
-各模块有独立的构建工具和许可证。进入对应目录后再构建。Edge 需要先从本仓库历史构建 Cadence 0.1.2，Nova 的共享依赖在其 `vendor/maven` 目录中。
+各模块有独立的构建工具和许可证。进入对应目录后再构建。从源码构建的 Edge 与 Nova 均内置 [Cadence 0.1.3](clients/vendor/maven/top/fpsmaster/music-api/0.1.3/)。已发布的 Edge 2.0.0 下载包未包含这次更新。

@@ -1,28 +1,22 @@
 # Building FPSMaster
 
-Use a full Git clone for access to the original source history. Each directory is a standalone build. Run the commands below from the repository root in a POSIX shell. On Windows use Git Bash or the module's Gradle batch wrapper.
+Each directory is a standalone build. Run the commands below from the repository root in a POSIX shell. On Windows use Git Bash or the module's Gradle batch wrapper.
 
 ## Edge
 
 Use JDK 21 for Gradle. Minecraft 1.8.9 itself runs on Java 8. See the [Edge setup guide](clients/edge/docs/development_environment.md) for the runtime.
 
-Edge 2.0.0 uses Prism from its own `vendor/maven` and resolves Cadence 0.1.2 through Maven Local. The source in `libs/cadence` is newer. To keep the original dependency version, extract the 0.1.2 source from the imported history and use a repository-local Maven directory.
+Edge and Nova both bundle Cadence 0.1.3 from [the shared Maven directory](clients/vendor/maven/top/fpsmaster/music-api/0.1.3/). Gradle resolves this module exclusively from that directory. No Git history or local Maven installation is required. The published Edge 2.0.0 downloads still contain the older library.
 
 ```bash
-set -e
-work="$PWD/.local-build"
-mkdir -p "$work/cadence-0.1.2"
-git archive -o "$work/cadence.tar" a35ba86e6f942672d852c0ea2d0ff4abaf0c8a2c
-tar -xf "$work/cadence.tar" -C "$work/cadence-0.1.2"
-(cd "$work/cadence-0.1.2" && ./gradlew -Dmaven.repo.local="$work/maven" publishToMavenLocal)
-(cd clients/edge && ./gradlew -Dmaven.repo.local="$work/maven" build)
+(cd clients/edge && ./gradlew build packageAotDistribution)
 ```
 
-For subsequent builds only the last command is needed with the same `work` path.
+The regular JAR and the AOT runtime both include Cadence. Edge resolves Prism from its own `vendor/maven` directory.
 
 ## Nova and shared libraries
 
-Use JDK 21 for the 1.x versions and install JDK 25 for 26.2. The Nova build includes a Maven directory with Prism 0.3.0, Cadence 0.1.3 and mcef-nova 1.0.3. Building the libraries is optional.
+Use JDK 21 for the 1.x versions and install JDK 25 for 26.2. The Nova build includes a Maven directory with Prism 0.3.0 and mcef-nova 1.0.3. Building the libraries is optional.
 
 ```bash
 (cd clients/nova && ./gradlew :1.21.11:build)
