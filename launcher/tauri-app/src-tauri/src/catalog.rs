@@ -1,20 +1,9 @@
-//! Static release catalog.
+//! Preset versions and file hashes are compiled into the launcher. A remote
+//! catalog must not change the JARs selected by this build. Legacy URLs are
+//! retained for older launchers and the Edge AOT package.
 //!
-//! The FPSMaster backend is being shut down, so the launcher can no longer ask
-//! `/api/v1/launcher/releases/available` (which also required an FPSMaster
-//! account) what to install, nor `/api/v1/launcher/app-update` whether it is
-//! outdated. Both answers now come from one static JSON document:
-//!
-//! 1. a copy compiled into the binary (`catalog/catalog.json` at the repo root),
-//!    so a fresh install works with no network at all;
-//! 2. the same file fetched from GitHub (raw + jsDelivr mirror), so the catalog
-//!    can still be corrected after release without shipping a new launcher;
-//! 3. the last remote copy that parsed, cached in the app data dir, so a
-//!    correction survives later offline starts.
-//!
-//! Whichever valid copy has the highest `revision` wins. A remote copy can
-//! never make things worse than the bundled one: entries that fail validation
-//! are dropped, and an empty or unparsable document is ignored.
+//! For launcher self-updates choose the highest valid revision among the
+//! bundled, cached and remote copies. Ignore invalid or empty catalogs.
 
 use std::fs;
 use std::path::PathBuf;
@@ -120,7 +109,7 @@ fn is_sha256_hex(value: &str) -> bool {
     value.len() == 64 && value.bytes().all(|b| b.is_ascii_hexdigit())
 }
 
-fn bundled_catalog() -> Catalog {
+pub(crate) fn bundled_catalog() -> Catalog {
     // Guarded by `bundled_catalog_is_valid` in tests: shipping a broken bundled
     // catalog would leave a fresh offline install with nothing to install.
     parse_catalog(BUNDLED_CATALOG).expect("bundled catalog/catalog.json must be valid")
@@ -281,15 +270,10 @@ fn compare_versions(a: &str, b: &str) -> std::cmp::Ordering {
 }
 
 #[tauri::command]
-pub async fn catalog_list_versions(
-    app: tauri::AppHandle,
-    offline: Option<bool>,
-) -> Result<Vec<LauncherVersion>, String> {
-    tauri::async_runtime::spawn_blocking(move || {
-        resolve_catalog(&app, !offline.unwrap_or(false)).0.clients
-    })
-    .await
-    .map_err(|e| format!("Failed to join catalog task: {e}"))
+pub fn catalog_list_versions() -> Vec<LauncherVersion> {
+    // A remote/cached catalog may point at legacy GitHub JARs. Only the
+    // launcher updater uses it. Listing presets never needs the network.
+    bundled_catalog().clients
 }
 
 #[tauri::command]

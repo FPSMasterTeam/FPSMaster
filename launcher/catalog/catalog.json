@@ -12,6 +12,7 @@
       "downloadUrl": "https://github.com/FPSMasterTeam/FPSMaster-Edge/releases/download/v2.0.0/FPSMaster-2.0.0.jar",
       "fileSize": 16033530,
       "checksum": "2094a60c73e52e37abda041d556d5abc27d12115c0b1da339a015e6908dd55ec",
+      "platformSha1": "06c5218e52bf3a271016876edde0f52678496537",
       "recommended": true,
       "changelog": null,
       "aotDownloadUrl": "https://github.com/FPSMasterTeam/FPSMaster-Edge/releases/download/v2.0.0/fpsmaster-edge-aot-2.0.0.zip",
@@ -27,6 +28,7 @@
       "downloadUrl": "https://github.com/FPSMasterTeam/FPSMaster-Nova/releases/download/v1.0.0/fpsmaster-nova-1.19.2-1.0.0.jar",
       "fileSize": 16725385,
       "checksum": "03361e427059e3d44d16ce17406774c453b8586be678cc9b7b585a9a273ba643",
+      "platformSha1": "cc5ccdb9db4fee56d6ff3d55c7feef631b42a8de",
       "recommended": false,
       "changelog": null
     },
@@ -39,6 +41,7 @@
       "downloadUrl": "https://github.com/FPSMasterTeam/FPSMaster-Nova/releases/download/v1.0.0/fpsmaster-nova-1.20.1-1.0.0.jar",
       "fileSize": 16723334,
       "checksum": "3aae4600d72b5d8c286b8c724a070b6f2caa4fdc90e013d7b97e51afdad2f9f8",
+      "platformSha1": "6f93416c1c3f95595fee66ace71ff50e40edccc1",
       "recommended": false,
       "changelog": null
     },
@@ -51,6 +54,7 @@
       "downloadUrl": "https://github.com/FPSMasterTeam/FPSMaster-Nova/releases/download/v1.0.0/fpsmaster-nova-1.21.1-1.0.0.jar",
       "fileSize": 16725322,
       "checksum": "337ac3871b1d51b51886dd0472897601f0479f05371b160eca31a81abec06a1d",
+      "platformSha1": "8840d387a2a7214bb2ab3fe41e93f0e54f53c236",
       "recommended": false,
       "changelog": null
     },
@@ -63,6 +67,7 @@
       "downloadUrl": "https://github.com/FPSMasterTeam/FPSMaster-Nova/releases/download/v1.0.0/fpsmaster-nova-1.21.8-1.0.0.jar",
       "fileSize": 16754646,
       "checksum": "bcc385991472a2aa9965f665ee6a00cccd00d2a4e7ca3261899c2c822c3780e6",
+      "platformSha1": "18fca263429da009beab5c293349a91c180c91a7",
       "recommended": false,
       "changelog": null
     },
@@ -75,6 +80,7 @@
       "downloadUrl": "https://github.com/FPSMasterTeam/FPSMaster-Nova/releases/download/v1.0.0/fpsmaster-nova-1.21.11-1.0.0.jar",
       "fileSize": 16760327,
       "checksum": "958fbe3b9b0230dd013fb3a4b11e2a69eb44b5cb6c1ab54a259829bc988034e0",
+      "platformSha1": "bab33de3e3bb3edf250e8221d0e4c4bf99804b69",
       "recommended": true,
       "changelog": null
     },
@@ -87,6 +93,7 @@
       "downloadUrl": "https://github.com/FPSMasterTeam/FPSMaster-Nova/releases/download/v1.0.0/fpsmaster-nova-26.2-1.0.0.jar",
       "fileSize": 16587146,
       "checksum": "573fb393d94332c06ae5b2741eec462bf36e524f60f8a8e6c7d554e73123d83d",
+      "platformSha1": "d7b6233ec9d0fa2ae34742419fac9cece9b2beb6",
       "recommended": false,
       "changelog": null
     }

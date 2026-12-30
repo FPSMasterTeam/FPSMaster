@@ -12,7 +12,7 @@ FPSMaster 启动器是一个离线可用的 Minecraft 启动器：
 - 原版 / Forge / Fabric 自动安装，Edge（Forge 或 Forge-free AOT）与 Nova 预设客户端
 - Microsoft 正版登录与本地离线账号，不需要 FPSMaster 账号
 - 整合包导入（Modrinth `.mrpack`）、实例管理、诊断与本地支持包导出
-- 版本列表与自更新读取本仓库的静态 catalog，无任何 FPSMaster 后端依赖
+- 内置 Edge 和 Nova 版本清单，按文件摘要从 Modrinth 或 CurseForge 安装正式版 JAR。Edge AOT 与启动器自更新保留 GitHub 下载，详见[发布校验](catalog/README.md)
 
 ## 下载
 

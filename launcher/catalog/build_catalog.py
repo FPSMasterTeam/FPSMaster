@@ -3,8 +3,9 @@
 instead of the (retired) FPSMaster backend. See catalog/README.md.
 
 Each --client / --launcher argument describes one file that has been (or will be)
-uploaded to a GitHub Release; the script hashes the local copy so the launcher
-can verify the download.
+published. Client JARs need identical bytes on Modrinth and CurseForge.
+The SHA-1 is a lookup key; the launcher verifies downloads using SHA-256.
+Keep legacy URLs in the catalog for older launchers.
 
   --client  PRODUCT[:GAME_VERSION]=LOCAL_FILE@URL      (PRODUCT: edge | nova)
   --edge-aot LOCAL_ZIP@URL                             (Forge-free AOT bundle attached to the edge entry)
@@ -17,9 +18,11 @@ Example:
     --recommended-nova 1.21.11
 """
 import argparse, datetime, hashlib, json, os, sys
+from pathlib import Path
+from urllib.parse import unquote, urlsplit
 
-def sha256(path):
-    h = hashlib.sha256()
+def digest(path, algorithm=hashlib.sha256):
+    h = algorithm()
     with open(path, 'rb') as f:
         for chunk in iter(lambda: f.read(1 << 20), b''):
             h.update(chunk)
@@ -34,9 +37,21 @@ def split_spec(spec):
         sys.exit(f'file not found: {path}')
     return key, path, url
 
+def refresh_mods(doc, directory):
+    for entry in doc['clients']:
+        name = Path(unquote(urlsplit(entry['downloadUrl']).path)).name
+        path = directory / name
+        if not name or not path.is_file():
+            sys.exit(f'file not found: {path}')
+        entry['fileSize'] = path.stat().st_size
+        entry['checksum'] = digest(path)
+        entry['platformSha1'] = digest(path, hashlib.sha1)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--revision', type=int, required=True, help='must be higher than the previous catalog')
+    ap.add_argument('--mods-directory', type=Path, help='rehash only the preset JARs named by the bundled catalog')
     ap.add_argument('--edge-version', help='Edge version (required when an edge client is listed)')
     ap.add_argument('--nova-version', help='Nova version (required when a nova client is listed)')
     ap.add_argument('--launcher-version')
@@ -49,6 +64,21 @@ def main():
     ap.add_argument('--out', default=os.path.join(os.path.dirname(os.path.abspath(__file__)), 'catalog.json'))
     a = ap.parse_args()
 
+    if a.mods_directory:
+        if any((a.client, a.launcher, a.edge_aot, a.edge_version, a.nova_version, a.launcher_version,
+                a.changelog, a.recommended_nova, a.channel != 'release')):
+            ap.error('--mods-directory preserves the existing catalog metadata')
+        doc = json.loads(Path(__file__).with_name('catalog.json').read_text(encoding='utf-8'))
+        if a.revision <= doc['revision']:
+            ap.error('--revision must exceed the bundled revision')
+        refresh_mods(doc, a.mods_directory)
+        clients, launcher = doc['clients'], doc['launcher']
+    else:
+        clients, launcher = build_entries(ap, a)
+    write_catalog(a, clients, launcher)
+
+
+def build_entries(ap, a):
     clients = []
     for spec in a.client:
         key, path, url = split_spec(spec)
@@ -69,7 +99,8 @@ def main():
             'artifactSourceType': 'external_url',
             'downloadUrl': url,
             'fileSize': os.path.getsize(path),
-            'checksum': sha256(path),
+            'checksum': digest(path),
+            'platformSha1': digest(path, hashlib.sha1),
             'recommended': product == 'EDGE' or game == a.recommended_nova,
             'changelog': a.changelog or None,
         })
@@ -79,7 +110,7 @@ def main():
         edge = [c for c in clients if c['versionType'] == 'EDGE']
         if not edge:
             sys.exit('--edge-aot needs an edge --client entry')
-        edge[0].update({'aotDownloadUrl': url, 'aotFileSize': os.path.getsize(path), 'aotChecksum': sha256(path)})
+        edge[0].update({'aotDownloadUrl': url, 'aotFileSize': os.path.getsize(path), 'aotChecksum': digest(path)})
 
     launcher = []
     for spec in a.launcher:
@@ -91,11 +122,15 @@ def main():
             'target': target,
             'downloadUrl': url,
             'fileSize': os.path.getsize(path),
-            'checksum': sha256(path),
+            'checksum': digest(path),
             'mandatory': False,
             'notes': a.changelog or None,
         })
 
+    return clients, launcher
+
+
+def write_catalog(a, clients, launcher):
     doc = {
         'schema': 1,
         'revision': a.revision,

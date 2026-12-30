@@ -347,8 +347,7 @@ function Launcher() {
     }
   }, [secureStorageReady]);
 
-  // The release catalog is bundled, so this resolves even fully offline; the
-  // network copy (if reachable) only refines it.
+  // Preset identities come from this build. Resolve platform URLs only on install.
   useEffect(() => {
     if (backgroundMode) {
       return;
@@ -1023,10 +1022,7 @@ function Launcher() {
     if (!targetVersion) {
       const refresh = await refreshLauncherVersions(true);
       if (refresh.error) {
-        // The release catalog is only needed to CHECK for a newer package. If this instance
-        // already has a mod package installed on disk, a catalog hiccup (backend redeploy, a
-        // transient 404, offline) must not block launching what's already installed — degrade
-        // to the installed version instead of aborting the launch with a raw backend error.
+        // A failed catalog read must not block a ready local instance.
         const installedTag = await installedPresetPackageTag(instance);
         if (installedTag !== null) {
           console.warn("[preset-mods] release catalog unavailable, launching installed package:", refresh.error);
@@ -1111,6 +1107,7 @@ function Launcher() {
         gameDir: settings.gameDir,
         versionId: instance.versionId,
         downloadUrl: targetVersion.downloadUrl,
+        curseforgeApiKey: settings.curseforgeApiKey,
         checksum: targetVersion.checksum,
         manifestUrl: targetVersion.manifestUrl,
         versionTag: targetVersion.versionName,

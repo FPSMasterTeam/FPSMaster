@@ -7,6 +7,7 @@ mod launcher_api;
 mod microsoft_auth;
 mod minecraft_core;
 mod modpack;
+mod platform_mods;
 mod secure_storage;
 mod win7_compat;
 mod zip_budget;
@@ -3146,6 +3147,7 @@ async fn install_launcher_version_mods(
     manifest_url: Option<String>,
     clean_existing: Option<bool>,
     ipc_session: Option<String>,
+    curseforge_api_key: Option<String>,
 ) -> Result<LauncherModsInstallResult, String> {
     tauri::async_runtime::spawn_blocking(move || {
         install_launcher_version_mods_blocking(
@@ -3158,6 +3160,7 @@ async fn install_launcher_version_mods(
             checksum,
             manifest_url,
             clean_existing,
+            curseforge_api_key,
         )
     })
     .await
@@ -3825,6 +3828,7 @@ fn install_launcher_version_mods_blocking(
     checksum: Option<String>,
     manifest_url: Option<String>,
     clean_existing: Option<bool>,
+    curseforge_api_key: Option<String>,
 ) -> Result<LauncherModsInstallResult, String> {
     let game_dir_path = resolve_game_dir_path(&game_dir)?;
     let mods_dir = resolve_version_runtime_dir(&game_dir_path, &version_id)?.join("mods");
@@ -3954,12 +3958,24 @@ fn install_launcher_version_mods_blocking(
             }
         };
         let cancel = downloader::CancelToken::new(ipc_session);
-        let download_result = downloader::download(
-            &downloader::Request::single(&normalized_url, &temp_download_path, &cancel)
-                .sha256(Some(expected_checksum.as_str()))
-                .max_parts(normalize_download_threads(Some(DEFAULT_DOWNLOAD_THREADS)))
-                .on_progress(&progress_callback),
+        let source = platform_mods::pinned_package(&expected_checksum)?;
+        let download_result = platform_mods::download(
+            &source,
+            curseforge_api_key.as_deref().unwrap_or_default(),
+            &cancel,
+            |url| {
+                downloader::download(
+                    &downloader::Request::single(url, &temp_download_path, &cancel)
+                        .sha256(Some(expected_checksum.as_str()))
+                        .size(Some(source.size))
+                        .max_parts(normalize_download_threads(Some(DEFAULT_DOWNLOAD_THREADS)))
+                        .on_progress(&progress_callback),
+                )
+            },
         );
+        if let Err(err) = download_result {
+            return Err(format!("Failed to download launcher package: {err}"));
+        }
         emit_launch_prepare_item(
             ipc_session,
             "item-complete",
@@ -3972,10 +3988,6 @@ fn install_launcher_version_mods_blocking(
             Some(false),
             "Downloaded",
         );
-        if let Err(err) = download_result {
-            return Err(format!("Failed to download launcher package: {err}"));
-        }
-
         let stage_dir = create_launcher_mods_stage_dir(&mods_dir)?;
         let stage_result =
             stage_launcher_download_package(&temp_download_path, &download_file_name, &stage_dir);
