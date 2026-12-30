@@ -2,7 +2,7 @@
 
 > Archive notice: maintenance ends on 2026-12-31. The final library version is **1.0.3**.
 > Obtain jar, sources and POM from the final host's
-> `vendor/maven/com/github/FPSMasterTeam/mcef-nova/1.0.3/`, or build this repository's `final/release`.
+> `vendor/maven/com/github/FPSMasterTeam/mcef-nova/1.0.3/`, or build from this directory.
 > JitPack coordinates are `com.github.FPSMasterTeam:mcef-nova:<tag-or-commit>`.
 > No new tag was published during this work; do not assume a `1.0.3` JitPack build exists.
 

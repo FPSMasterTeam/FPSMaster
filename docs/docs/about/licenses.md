@@ -1,19 +1,19 @@
 # 许可证
 
-FPSMaster 各仓库使用不同许可证。引用、修改或分发前，以目标仓库根目录的 `LICENSE` 为准。
+FPSMaster 各模块使用不同许可证。引用、修改或分发前，以对应模块目录的 `LICENSE` 为准。
 
 ## 项目列表
 
 | 项目 | 仓库 | 许可证 |
 | --- | --- | --- |
-| Edge | [fpsmaster-edge](https://github.com/FPSMasterTeam/fpsmaster-edge) | GPL-3.0 |
-| Nova | [fpsmaster-nova](https://github.com/FPSMasterTeam/fpsmaster-nova) | MIT |
-| 启动器 | [fpsmaster-launcher](https://github.com/FPSMasterTeam/fpsmaster-launcher) | MIT |
-| Prism | [fpsmaster-prism](https://github.com/FPSMasterTeam/fpsmaster-prism) | MIT |
-| Cadence | [Cadence](https://github.com/FPSMasterTeam/Cadence) | MIT |
-| Extreme | [fpsmaster-extreme](https://github.com/FPSMasterTeam/fpsmaster-extreme) | MIT |
-| mcef-nova | [mcef-nova](https://github.com/FPSMasterTeam/mcef-nova) | LGPL-2.1 |
-| 本文档站 | [Docs](https://github.com/FPSMasterTeam/Docs) | Apache-2.0 |
+| Edge | [fpsmaster-edge](https://github.com/FPSMasterTeam/FPSMaster/tree/main/clients/edge) | GPL-3.0 |
+| Nova | [fpsmaster-nova](https://github.com/FPSMasterTeam/FPSMaster/tree/main/clients/nova) | MIT |
+| 启动器 | [fpsmaster-launcher](https://github.com/FPSMasterTeam/FPSMaster/tree/main/launcher) | MIT |
+| Prism | [fpsmaster-prism](https://github.com/FPSMasterTeam/FPSMaster/tree/main/libs/prism) | MIT |
+| Cadence | [Cadence](https://github.com/FPSMasterTeam/FPSMaster/tree/main/libs/cadence) | MIT |
+| Extreme | [fpsmaster-extreme](https://github.com/FPSMasterTeam/FPSMaster/tree/main/experiments/extreme) | MIT |
+| mcef-nova | [mcef-nova](https://github.com/FPSMasterTeam/FPSMaster/tree/main/libs/mcef-nova) | LGPL-2.1 |
+| 本文档站 | [Docs](https://github.com/FPSMasterTeam/FPSMaster/tree/main/docs) | Apache-2.0 |
 
 ## 使用时要做什么
 

@@ -10,7 +10,7 @@
 ./gradlew genIntelliJRuns
 ```
 
-最终 jar 由 `remapJar` 生成。Prism 和 music-api 从仓库内的 `vendor/maven` 解析；其他公开依赖和 Gradle 发行版在首次构建时需要联网下载。开发环境配置见 [development_environment.md](development_environment.md)。
+最终 jar 由 `remapJar` 生成。Prism 从模块内的 `vendor/maven` 解析，music-api 0.1.2 的准备步骤见[构建指南](../../../BUILDING.md#edge)；其他公开依赖和 Gradle 发行版在首次构建时需要联网下载。开发环境配置见 [development_environment.md](development_environment.md)。
 
 ## 需要替换的标识
 

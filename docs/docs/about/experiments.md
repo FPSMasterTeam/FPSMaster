@@ -6,9 +6,9 @@ Extreme 是功能尚不完整的 Rust 客户端重写实验。仓库用于验证
 
 GitHub 上已有 [`v1.0.0` 实验构建](https://github.com/FPSMasterTeam/FPSMaster-Extreme/releases/tag/v1.0.0)，包含 Windows x86_64、Linux x86_64 和 macOS arm64 三个平台。这些构建不代表稳定或完整产品；项目不承诺存档、网络与扩展 API 的兼容性，也不承诺安装、更新或故障排查支持。日常游玩请使用 [Edge](/guide/edge) 或 [Nova](/guide/nova)。
 
-启动器中会显示 Extreme 入口，它对应的仍是本页所述实验项目，不应视为正式产品介绍。
+最终版启动器不提供 Extreme 入口。
 
-源码位于 [fpsmaster-extreme](https://github.com/FPSMasterTeam/fpsmaster-extreme)，采用 MIT 许可证。
+源码位于 [fpsmaster-extreme](https://github.com/FPSMasterTeam/FPSMaster/tree/main/experiments/extreme)，采用 MIT 许可证。
 
 ## 仓库结构
 

@@ -31,18 +31,9 @@
 | **输入法** | `GLFW 3.3.4` 预编辑定位 + 非 ASCII 上屏，`docs/ime-support.md` |
 | **Via 兼容** | 可选 `-PwithViaFabric`，不强制 `fabric-api/registry-sync`，与 `ViaFabric / ViaFabricPlus` 共存 |
 
-### 📸 预览
+### 快速开始
 
-> `ui/prototypes/shots/` 为本地设计稿，未随仓发布。启动 `ui` 的 `npm run dev` 可实时预览。
-
-### 🚀 快速开始
-
-**UI 预览**
-```bash
-cd ui
-npm install
-npm run dev   # http://localhost:5173
-```
+从仓库根目录进入 `clients/nova`，使用该目录的 Gradle Wrapper。
 
 **Mod 开发**
 ```bash

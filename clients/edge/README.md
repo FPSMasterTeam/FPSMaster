@@ -1,21 +1,21 @@
 <div align="center">
 <p>
-    <img width="200" src="/pictures/logo.png">
+    <img width="200" src="pictures/logo.png">
 </p>
 
-[GitHub Releases](https://github.com/FPSMasterTeam/FPSMaster-Edge/releases) |
+[GitHub Releases](https://github.com/FPSMasterTeam/FPSMaster/releases) |
 [BiliBili](https://space.bilibili.com/628246693)
 </div>
 
 # FPSMaster Edge
 
-> **本项目于 2026-12-31 停止维护。** 最终版本为 **2.0.0**，下载见 [GitHub Releases](https://github.com/FPSMasterTeam/FPSMaster-Edge/releases)。本仓库保留源代码，供自行构建与 fork，不再提供修复或更新。
+> **本项目于 2026-12-31 停止维护。** 最终版本为 **2.0.0**，下载见 [GitHub Releases](https://github.com/FPSMasterTeam/FPSMaster/releases)。本仓库保留源代码，供自行构建与 fork，不再提供修复或更新。
 >
 > 文档：[架构](docs/ARCHITECTURE.md) · [Fork 指南](docs/FORKING.md) · [已知问题](KNOWN_ISSUES.md) · [变更记录](CHANGELOG.md)
 
 FPSMaster Edge 是免费的 Minecraft **PvP 客户端**，本仓库实现为 **Forge 1.8.9** 模组。
 
-较新的 Minecraft 版本请看 [FPSMaster-Nova](https://github.com/FPSMasterTeam/FPSMaster-Nova)；启动器见生态内其它仓库。客户端无需 FPSMaster 账号，饰品保存在本地。
+较新的 Minecraft 版本请看 [FPSMaster-Nova](../nova/)；另见[启动器](../../launcher/)。客户端无需 FPSMaster 账号，饰品保存在本地。
 
 <div align="center">
 
@@ -23,12 +23,15 @@ FPSMaster Edge 是免费的 Minecraft **PvP 客户端**，本仓库实现为 **F
 [![CurseForge 下载](https://img.shields.io/curseforge/dt/1081006?style=for-the-badge&logo=curseforge&logoColor=white&label=CurseForge%20下载&color=F16436)](https://www.curseforge.com/minecraft/mc-mods/fpsmaster)
 
 [![支持版本](https://img.shields.io/badge/支持版本-1.8.9-1bd96a?style=for-the-badge)](https://modrinth.com/mod/fpsmaster/versions)
-[![Stars](https://img.shields.io/github/stars/FPSMasterTeam/FPSMaster-Edge?style=for-the-badge&logo=github&label=Stars&color=FFD400)](https://github.com/FPSMasterTeam/FPSMaster-Edge)
-[![许可证](https://img.shields.io/github/license/FPSMasterTeam/FPSMaster-Edge?style=for-the-badge&label=许可证&color=blue)](LICENSE)
+[![Stars](https://img.shields.io/github/stars/FPSMasterTeam/FPSMaster?style=for-the-badge&logo=github&label=Stars&color=FFD400)](https://github.com/FPSMasterTeam/FPSMaster)
+[![许可证](https://img.shields.io/badge/License-GPL--3.0-blue?style=for-the-badge)](LICENSE)
 
 </div>
 
 ### 开发
+
+首次构建请按[合仓构建指南](../../BUILDING.md#edge)准备 Cadence 0.1.2。
+
 如果你想参与到开发中，请查看以下注意事项：
  - 文档总览见 [docs/README.md](docs/README.md)。
  - 查看我们的[代码规范](docs/code_standards.md)了解如何编写符合我们要求的代码。

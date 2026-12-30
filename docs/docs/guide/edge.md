@@ -2,7 +2,7 @@
 
 FPSMaster Edge 是面向 Minecraft 1.8.9 的客户端，以 Forge 模组形式发布。当前版本 1.0.2-beta，处于 beta 阶段。
 
-Edge 采用 GPL-3.0 许可证，这一点和 Nova（MIT）不同，详见[许可证](/about/licenses)。源码在 [fpsmaster-edge](https://github.com/FPSMasterTeam/fpsmaster-edge)。想参与开发，见[构建 Edge](/dev/edge)。
+Edge 采用 GPL-3.0 许可证，这一点和 Nova（MIT）不同，详见[许可证](/about/licenses)。源码在 [fpsmaster-edge](https://github.com/FPSMasterTeam/FPSMaster/tree/main/clients/edge)。想参与开发，见[构建 Edge](/dev/edge)。
 
 ## 下载
 

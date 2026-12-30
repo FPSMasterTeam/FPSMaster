@@ -9,19 +9,19 @@ FPSMaster 目前有两个可供玩家下载的客户端：Edge 和 Nova。本页
 | 你玩的版本 | 用哪个 | 加载器 | 说明页 |
 | --- | --- | --- | --- |
 | 1.8.9 | Edge | Forge | [Edge](/guide/edge) |
-| 1.19.2、1.20.1、1.21.1、1.21.8、1.21.11 | Nova | Fabric | [Nova](/guide/nova) |
+| 1.19.2、1.20.1、1.21.1、1.21.8、1.21.11、26.2 | Nova | Fabric | [Nova](/guide/nova) |
 
 两个客户端相互独立。想都玩就都装，互不影响。
 
-两者目前都是 beta 版本，可能遇到问题。beta 的含义见[常见问题](/guide/faq#beta-版本是什么意思)。
+最终版为 Edge 2.0.0 和 Nova 1.0.0。
 
-启动器里还能看到一个实验性的 Extreme 预设。它不完整，不适合当日常客户端，介绍见[实验项目](/about/experiments)。
+最终版启动器已移除实验性的 Extreme 预设，介绍见[实验项目](/about/experiments)。
 
 ## 再选安装方式
 
 两条路，选一条：
 
-**用启动器（推荐新手）。** [FPSMaster 启动器](/guide/launcher)内置 Edge 和 Nova 的预设实例。先登录 FPSMaster 账号，再选预设点启动，它会下载游戏本体、装好加载器和客户端，然后直接启动。不用手动管理文件。
+**用启动器（推荐新手）。** [FPSMaster 启动器](/guide/launcher)内置 Edge 和 Nova 的预设实例。选择预设后启动，它会下载游戏本体、装好加载器和客户端，然后直接启动。不用手动管理文件。
 
 **手动安装（适合已经在用其他启动器的玩家）。** 自己装 Forge 或 Fabric，再把客户端 jar 放进 mods 文件夹。具体步骤见 [Edge](/guide/edge#手动安装) 和 [Nova](/guide/nova#手动安装) 页面。
 

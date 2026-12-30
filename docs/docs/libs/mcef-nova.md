@@ -2,13 +2,13 @@
 
 mcef-nova 是与 Minecraft 版本解耦的 CEF 组件。它处理 JCEF 生命周期、离屏浏览器输入和浏览器帧纹理，不直接调用 Minecraft 渲染 API。
 
-源码可见，已发布制品经 GitHub Packages 分发。许可证是 LGPL-2.1。Nova 当前消费版本 `1.0.1`，并在自身仓库的 `vendor/maven` 中保留了离线制品。
+源码可见，已发布制品经 GitHub Packages 分发。许可证是 LGPL-2.1。Nova 最终版使用 `1.0.3`，并在自身仓库的 `vendor/maven` 中保留了离线制品。
 
-源码仓库：[mcef-nova](https://github.com/FPSMasterTeam/mcef-nova)。
+源码仓库：[mcef-nova](https://github.com/FPSMasterTeam/FPSMaster/tree/main/libs/mcef-nova)。
 
 ## 在 Nova 中使用
 
-Nova 的 `vendor/maven` 包含 mcef-nova `1.0.1` 的 jar、源码 jar 和 Maven 元数据。Gradle 会先从该目录解析依赖，因此普通贡献者克隆并构建 Nova 时不需要 GitHub 令牌。
+Nova 的 `vendor/maven` 包含 mcef-nova `1.0.3` 的 jar、源码 jar 和 Maven 元数据。Gradle 会先从该目录解析依赖，因此普通贡献者克隆并构建 Nova 时不需要 GitHub 令牌。
 
 ## 直接消费 GitHub Packages
 
@@ -131,8 +131,8 @@ MCEF.INSTANCE.shutdown();
 mcef-nova 将 `java-cef` 目录直接纳入仓库，仓库没有 `.gitmodules`，不需要初始化子模块：
 
 ```bash
-git clone https://github.com/FPSMasterTeam/mcef-nova.git
-cd mcef-nova
+git clone https://github.com/FPSMasterTeam/FPSMaster.git
+cd FPSMaster/libs/mcef-nova
 ./gradlew build
 ```
 

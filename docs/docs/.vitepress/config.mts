@@ -66,10 +66,10 @@ export default defineConfig({
       ],
     },
 
-    socialLinks: [{ icon: 'github', link: 'https://github.com/FPSMasterTeam' }],
+    socialLinks: [{ icon: 'github', link: 'https://github.com/FPSMasterTeam/FPSMaster' }],
 
     editLink: {
-      pattern: 'https://github.com/FPSMasterTeam/Docs/edit/main/docs/:path',
+      pattern: 'https://github.com/FPSMasterTeam/FPSMaster/edit/main/docs/docs/:path',
       text: '在 GitHub 上编辑此页',
     },
 

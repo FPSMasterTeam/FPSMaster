@@ -4,11 +4,11 @@ Cadence 是 Java 8 音乐数据客户端。它提供网易云音乐和 QQ 音乐
 
 Cadence 只取数据，不播放音频，也不提供界面。`SongUrl.url` 应交给宿主自己的播放器。
 
-源码位于 [Cadence](https://github.com/FPSMasterTeam/Cadence)，采用 MIT 许可证。
+源码位于 [Cadence](https://github.com/FPSMasterTeam/FPSMaster/tree/main/libs/cadence)，采用 MIT 许可证。
 
 ## 引入
 
-当前公开 tag 是 `v0.1.1`，通过 JitPack 获取：
+Edge 使用 0.1.2，Nova 使用 0.1.3。构建方式见[主仓说明](https://github.com/FPSMasterTeam/FPSMaster/blob/main/BUILDING.md)。以下是历史版本 `v0.1.1` 的 JitPack 示例。
 
 ```kotlin
 repositories {
@@ -159,8 +159,8 @@ MusicLog.logger = object : MusicLogger {
 使用 JDK 17 或 21 运行仓库的 Gradle 9 Wrapper，不要用 JDK 8 启动 Gradle。编译产物仍是 Java 8 字节码。
 
 ```bash
-git clone https://github.com/FPSMasterTeam/Cadence.git
-cd Cadence
+git clone https://github.com/FPSMasterTeam/FPSMaster.git
+cd FPSMaster/libs/cadence
 ./gradlew build
 ./gradlew publishToMavenLocal
 ```

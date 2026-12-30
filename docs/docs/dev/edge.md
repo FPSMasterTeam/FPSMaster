@@ -2,7 +2,7 @@
 
 Edge 是 Minecraft Forge 1.8.9 客户端。仓库是单个 Gradle 项目，Java 代码位于 `src/main/java/top/fpsmaster/`。
 
-当前开发版本是 `1.0.2-beta`。版本值同时出现在 `gradle.properties` 与 `FPSMaster.CLIENT_VERSION`，修改版本时要保持一致。
+最终版本是 `2.0.0`。版本值同时出现在 `gradle.properties` 与 `FPSMaster.CLIENT_VERSION`，修改版本时要保持一致。
 
 ## 工具链
 
@@ -19,10 +19,10 @@ Apple Silicon 上运行客户端时，使用 x86_64 JDK 8，并通过 Rosetta �
 
 ## 导入 IntelliJ IDEA
 
-1. 克隆 [fpsmaster-edge](https://github.com/FPSMasterTeam/fpsmaster-edge)。
-2. 用 IntelliJ IDEA 打开仓库根目录并链接 `build.gradle.kts`。
+1. 克隆 [FPSMaster](https://github.com/FPSMasterTeam/FPSMaster)，按[构建指南](https://github.com/FPSMasterTeam/FPSMaster/blob/main/BUILDING.md#edge)准备 Cadence 0.1.2。
+2. 用 IntelliJ IDEA 打开`clients/edge` 目录并链接 `build.gradle.kts`。
 3. 将 Gradle JVM 设为 JDK 17 或 21。
-4. 在仓库根目录生成运行配置：
+4. 在`clients/edge` 目录生成运行配置：
 
 ```bash
 ./gradlew genIntelliJRuns

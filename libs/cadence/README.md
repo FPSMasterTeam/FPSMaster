@@ -2,10 +2,9 @@
 
 > 归档声明：本项目于 2026-12-31 停止维护，最终库版本 **0.1.3**。第三方接口可能在归档后失效。
 > 推荐从最终宿主 `vendor/maven/top/fpsmaster/music-api/0.1.3/` 获取 jar、sources jar、POM，
-> 或从本仓库 `final/release` 构建。JitPack 坐标：
+> 或从当前目录构建。JitPack 坐标：
 > `com.github.FPSMasterTeam:Cadence:<tag-or-commit>`。本轮未发布 tag，不保证 `v0.1.3` 已存在。
 
-[![build](https://github.com/FPSMasterTeam/Cadence/actions/workflows/build.yml/badge.svg)](https://github.com/FPSMasterTeam/Cadence/actions/workflows/build.yml)
 [![](https://jitpack.io/v/FPSMasterTeam/Cadence.svg)](https://jitpack.io/#FPSMasterTeam/Cadence)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 

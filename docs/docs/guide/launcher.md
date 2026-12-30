@@ -2,7 +2,7 @@
 
 FPSMaster 启动器是一个桌面程序。它负责下载游戏本体、安装加载器和客户端、管理账号与实例，然后直接启动游戏。不想手动折腾文件的话，从它开始最省事。
 
-版本以 [GitHub Release 页](https://github.com/FPSMasterTeam/fpsmaster-launcher/releases)为准（写作本页时最新是 v0.3.16）。启动器采用 MIT 许可证，源码在 [fpsmaster-launcher](https://github.com/FPSMasterTeam/fpsmaster-launcher)。
+版本以 [GitHub Release 页](https://github.com/FPSMasterTeam/fpsmaster-launcher/releases)为准（写作本页时最新是 v0.3.16）。启动器采用 MIT 许可证，源码在 [fpsmaster-launcher](https://github.com/FPSMasterTeam/FPSMaster/tree/main/launcher)。
 
 ## 支持的平台
 

@@ -4,21 +4,21 @@ Prism 是 Java 8 immediate-mode UI 脚手架。它不依赖 Minecraft、LWJGL、
 
 Edge 和 Nova 使用同一套 `Shared*` 界面。两个客户端分别实现 `UiHost` 与 `Canvas`，把绘制、输入和平台差异留在宿主。
 
-源码位于 [fpsmaster-prism](https://github.com/FPSMasterTeam/fpsmaster-prism)，采用 MIT 许可证。
+源码位于 [fpsmaster-prism](https://github.com/FPSMasterTeam/FPSMaster/tree/main/libs/prism)，采用 MIT 许可证。
 
 ## 获取依赖
 
-当前源码版本是 `0.2.0`，本地 Maven 坐标为：
+当前源码版本是 `0.3.0`，本地 Maven 坐标为：
 
 ```text
-top.fpsmaster:prism:0.2.0
+top.fpsmaster:prism:0.3.0
 ```
 
 仓库目前没有公开 tag 或 Release。README 中的 `0.1.0` JitPack 示例不能视为已发布制品。需要接入时，使用 JDK 17 或 21 运行仓库的 Gradle 9 Wrapper，从源码构建并发布到本地 Maven。不要用 JDK 8 启动 Gradle；产物仍是 Java 8 字节码。
 
 ```bash
-git clone https://github.com/FPSMasterTeam/fpsmaster-prism.git
-cd fpsmaster-prism
+git clone https://github.com/FPSMasterTeam/FPSMaster.git
+cd FPSMaster/libs/prism
 ./gradlew test
 ./gradlew publishToMavenLocal
 ```
@@ -31,7 +31,7 @@ repositories {
 }
 
 dependencies {
-    implementation("top.fpsmaster:prism:0.2.0")
+    implementation("top.fpsmaster:prism:0.3.0")
 }
 ```
 

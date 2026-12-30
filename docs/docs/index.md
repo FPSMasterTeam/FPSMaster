@@ -10,7 +10,7 @@ hero:
       link: /guide/getting-started
     - theme: alt
       text: GitHub
-      link: https://github.com/FPSMasterTeam
+      link: https://github.com/FPSMasterTeam/FPSMaster
 
 features:
   - title: 启动器
