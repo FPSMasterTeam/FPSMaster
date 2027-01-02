@@ -1,14 +1,12 @@
 # Edge
 
-FPSMaster Edge 是面向 Minecraft 1.8.9 的客户端，以 Forge 模组形式发布。当前版本 1.0.2-beta，处于 beta 阶段。
+FPSMaster Edge 是面向 Minecraft 1.8.9 的客户端，以 Forge 模组形式发布。最终版为 **2.0.0**。
 
 Edge 采用 GPL-3.0 许可证，这一点和 Nova（MIT）不同，详见[许可证](/about/licenses)。源码在 [fpsmaster-edge](https://github.com/FPSMasterTeam/FPSMaster/tree/main/clients/edge)。想参与开发，见[构建 Edge](/dev/edge)。
 
 ## 下载
 
-任选一个渠道：
-
-- [官网](https://fpsmaster.top)
+- [GitHub 最终版](https://github.com/FPSMasterTeam/FPSMaster/releases/tag/v2.0.0) · 手动安装请选择 `FPSMaster-2.0.0.jar`
 - [Modrinth](https://modrinth.com/mod/fpsmaster)
 - [CurseForge](https://www.curseforge.com/minecraft/mc-mods/fpsmaster)
 
@@ -29,11 +27,7 @@ Edge 采用 GPL-3.0 许可证，这一点和 Nova（MIT）不同，详见[许可
 
 1. 选语言和界面缩放。
 2. 看一段基础教程和功能介绍。
-3. 登录 FPSMaster 账号。这一步可以跳过，不影响游玩。
-4. 在「选项」页决定两件事：是否开启客户端反作弊（在支持的服务器上获得受信任标识），是否允许上传匿名数据。
-5. 可选的偏好问答。按你的回答预先开启一批模块并设置背景。
-
-左下角可以跳过整个引导。匿名数据的说明见[下文](#匿名使用数据)。
+3. 按需完成偏好问答，选择默认模块和背景。左下角可跳过引导。
 
 ## 基本操作
 
@@ -155,7 +149,6 @@ Edge 的功能以「模块」组织，分四类：优化、视觉、实用、界
 - `.bind <模块> <按键|none>`：给模块绑定快捷键。
 - `.config save|load|list [名称]`：保存、加载、查看配置。
 - `.replay`：打开回放界面。`.replay start [名称]` 开始录制，`.replay stop` 停止。
-- `.telemetry`：查看匿名数据开关的当前状态。
 
 命令前缀可以在客户端设置里改。
 
@@ -180,13 +173,6 @@ Edge 的功能以「模块」组织，分四类：优化、视觉、实用、界
 
 配置支持导入和导出，文件在 `.minecraft/FPSMaster Edge/config` 文件夹，方便分享给朋友。
 
-## 账号
+## 账号与饰品
 
-主菜单支持添加微软账号或离线账号，可以在游戏内切换。另外可以登录 FPSMaster 账号，用于饰品等联网功能，不登录不影响正常游玩。
-
-## 匿名使用数据
-
-Edge 默认会发送匿名使用数据，用于改进客户端，不包含明文账号信息。
-
-- 开关在首次启动引导的「选项」页，之后没有游戏内开关。
-- `.telemetry` 命令只能查看当前状态，不能开关。
+最终版支持微软正版账号和本地离线账号，无需 FPSMaster 账号。内置龙翼，也可以导入披风、鞘翅和翅膀贴图。饰品只在本机显示。旧版的商城和匿名使用数据上报已移除。

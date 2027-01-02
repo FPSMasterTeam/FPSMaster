@@ -3,7 +3,7 @@ layout: home
 
 hero:
   name: FPSMaster
-  tagline: 面向 Minecraft 的开源客户端和配套库
+  tagline: Minecraft Java 版 · 最终版使用指南
   actions:
     - theme: brand
       text: 开始使用
@@ -14,17 +14,17 @@ hero:
 
 features:
   - title: 启动器
-    details: 跨平台桌面启动器，负责下载、安装与启动客户端。
+    details: 1.0.0 · 安装与启动 Edge 和 Nova，无需 FPSMaster 账号。
     link: /guide/launcher
     linkText: 了解启动器
   - title: Edge
-    details: 1.8.9 · Forge · 当前 beta
+    details: 2.0.0 · Forge · Minecraft 1.8.9
     link: /guide/edge
     linkText: 了解 Edge
   - title: Nova
-    details: Fabric 多版本 · 当前 beta
+    details: 1.0.0 · Fabric · 六个 Minecraft 版本
     link: /guide/nova
     linkText: 了解 Nova
 ---
 
-想参与开发，或在自己的项目里使用我们的库？看[开发者](/dev/)与[开源库](/libs/)。
+**项目已于 2026 年 12 月 31 日停止维护。** [下载最终版](https://fpsmaster.com/#download) · [旧账号数据导出](https://fpsmaster.com/export/) · [开源范围与许可](/about/licenses)

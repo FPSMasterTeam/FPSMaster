@@ -1,8 +1,8 @@
 # 启动器
 
-FPSMaster 启动器是一个桌面程序。它负责下载游戏本体、安装加载器和客户端、管理账号与实例，然后直接启动游戏。不想手动折腾文件的话，从它开始最省事。
+[下载启动器 1.0.0](https://github.com/FPSMasterTeam/FPSMaster-Launcher/releases/tag/v1.0.0) · [查看源码](https://github.com/FPSMasterTeam/FPSMaster/tree/main/launcher)
 
-版本以 [GitHub Release 页](https://github.com/FPSMasterTeam/fpsmaster-launcher/releases)为准（写作本页时最新是 v0.3.16）。启动器采用 MIT 许可证，源码在 [fpsmaster-launcher](https://github.com/FPSMasterTeam/FPSMaster/tree/main/launcher)。
+**最终版无需 FPSMaster 账号。** 项目于 2026 年 12 月 31 日停止维护。旧版用户可按更新提示升级，也可直接下载上方安装包。旧账号仍可在[官网导出个人数据](https://fpsmaster.com/export/)。
 
 ## 支持的平台
 
@@ -17,43 +17,27 @@ FPSMaster 启动器是一个桌面程序。它负责下载游戏本体、安装�
 
 ## 下载与安装
 
-1. 打开 [fpsmaster.top](https://fpsmaster.top)，下载对应平台的安装包。也可以从 [GitHub Release 页](https://github.com/FPSMasterTeam/fpsmaster-launcher/releases)下载。
+1. 从本页顶部的发布页下载对应系统的安装包。Windows 7 请选文件名含 `Win7` 的版本。
 2. 按平台安装：
    - Windows：运行安装程序，按提示完成。
    - Linux：在终端执行 `sudo dpkg -i 文件名.deb`，或用系统的软件安装器打开。
    - macOS：打开 `.dmg`，把应用拖进「应用程序」文件夹。
 3. 启动它。
 
-## 登录 FPSMaster 账号
-
-启动器需要登录 FPSMaster 账号才能使用。未登录时打开启动器，会直接进入登录页，没有游客模式。
-
-1. 输入用户名或邮箱，再输入密码，点登录。
-2. 没有账号的话，点登录页的注册链接，在官网完成注册。
-3. 可以勾选记住密码和自动登录，之后打开就不用重复输入。
-
-安装、启动和预设同步都需要登录。部分预设可能尚未对所有账号开放，实例页会给出提示。
-
-## 登录游戏账号
-
-启动游戏还需要一个 Minecraft 游玩档案。支持两种：
+## 选择 Minecraft 游玩档案
 
 - **正版账号**：微软验证。进大多数正版服务器需要它。登录时会打开浏览器完成微软授权。
 - **离线账号**：输入一个用户名即可。只能进允许离线登录的服务器。
 
 添加方法：点首页右上角的「游玩档案」卡片，展开后点「添加账号」，选离线或正版，按提示完成。切换和删除账号也在这个卡片里。如果还没有任何游玩档案就点了启动，会自动弹出创建窗口。
 
-侧边栏的「账号中心」页与游戏账号无关，它只展示 FPSMaster 账号的资料、会员状态和游玩统计。
-
 ## 启动 FPSMaster 客户端
 
-启动器自带三个预设实例：
+1. 玩 Forge 1.8.9 选 **Edge 2.0.0**。玩 Fabric 选 **Nova 1.0.0**，再选择对应的 Minecraft 版本。
+2. 第一次启动请联网。启动器会下载运行环境、游戏资源、加载器和客户端。Nova 首次打开还需要下载内置浏览器组件。
+3. 资源齐全后，可以用离线账号启动。若预设下载失败，请从 [Edge](https://github.com/FPSMasterTeam/FPSMaster/releases/tag/v2.0.0) 或 [Nova](https://github.com/FPSMasterTeam/FPSMaster-Nova/releases/tag/v1.0.0) 发布页下载对应的 JAR，在实例设置的模组页手动导入。Edge 普通 JAR 需要 Forge。
 
-- **FPSMaster Edge (1.8.9)**：Forge 1.8.9 加 Edge 客户端。
-- **FPSMaster Nova**：Fabric 加 Nova 客户端，启动前可以选游戏版本。
-- **FPSMaster Extreme (1.8.9)**：实验性的原生客户端，不基于 Java 版加载器。它不完整，不适合当日常客户端，介绍见[实验项目](/about/experiments)。
-
-选中 Edge 或 Nova 预设，点启动。首次启动会下载游戏文件、加载器和客户端本体，耗时取决于网络。之后再启动就快了。
+Extreme 是[实验原型](/about/experiments)，最终版不提供该预设。
 
 ## 创建自己的实例
 
@@ -76,14 +60,8 @@ FPSMaster 启动器是一个桌面程序。它负责下载游戏本体、安装�
 
 用法：选中一个实例，打开内容页，选类型，搜索，点安装。内容会装进这个实例自己的目录，不影响其他实例。
 
-## 服务器
+## 下载来源与旧版兼容
 
-服务器页用来浏览 FPSMaster 合作服务器，按分组筛选，点开查看介绍。在详情里点快速启动，会用当前选中的实例启动游戏并直接连进该服务器。
+已发布的启动器 1.0.0 从 GitHub 下载预设文件。自行编译当前[归档源码](https://github.com/FPSMasterTeam/FPSMaster/blob/main/launcher/catalog/README.md)时，预设 JAR 按摘要从 Modrinth 或 CurseForge 获取。请勿用旧 Beta 替代最终版。
 
-## 更新
-
-启动器检测到新版本时会提示更新，按提示操作即可。
-
-## 出问题了？
-
-先看[常见问题](/guide/faq)。没找到答案，去 [fpsmaster-launcher 的 Issue 页](https://github.com/FPSMasterTeam/fpsmaster-launcher/issues)反馈，写清楚系统、启动器版本和复现步骤。
+更多平台限制和排查方法见[常见问题](/guide/faq)。

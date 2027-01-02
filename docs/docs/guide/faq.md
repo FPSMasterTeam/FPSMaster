@@ -5,24 +5,25 @@
 按你玩的 Minecraft 版本选：
 
 - 1.8.9 用 [Edge](/guide/edge)，基于 Forge。
-- 1.19.2、1.20.1、1.21.1、1.21.8、1.21.11 用 [Nova](/guide/nova)，基于 Fabric。
+- 1.19.2、1.20.1、1.21.1、1.21.8、1.21.11、26.2 用 [Nova](/guide/nova)，基于 Fabric。
 
 两个客户端相互独立，可以都装，互不影响。
 
 ## 从哪里下载
 
-- 官网：[fpsmaster.top](https://fpsmaster.top)
-- Modrinth：[modrinth.com/mod/fpsmaster](https://modrinth.com/mod/fpsmaster)
-- CurseForge（Edge）：[curseforge.com/minecraft/mc-mods/fpsmaster](https://www.curseforge.com/minecraft/mc-mods/fpsmaster)
-- 各仓库的 GitHub Release 页
+- [启动器 1.0.0](https://github.com/FPSMasterTeam/FPSMaster-Launcher/releases/tag/v1.0.0)
+- [Edge 2.0.0](https://github.com/FPSMasterTeam/FPSMaster/releases/tag/v2.0.0)
+- [Nova 1.0.0](https://github.com/FPSMasterTeam/FPSMaster-Nova/releases/tag/v1.0.0)
 
-不想手动装就用[启动器](/guide/launcher)。不要从来路不明的站点下载重新打包的版本。
+## 需要 FPSMaster 账号吗
+
+最终版无需注册或登录 FPSMaster。安装时可选择本地离线账号或微软正版账号。需要正版验证的服务器仍需微软登录。旧用户可[登录并导出个人数据](https://fpsmaster.com/export/)，请妥善保存下载的 JSON 文件。
 
 ## 用启动器和手动装模组有什么区别
 
 结果一样，过程不同。
 
-启动器自动下载游戏本体、装加载器和客户端，管理账号和多个实例，点一下就能玩。使用前需要登录 FPSMaster 账号。适合不想折腾文件的玩家。
+启动器自动下载游戏本体、装加载器和客户端，管理账号和多个实例，点一下就能玩。适合不想折腾文件的玩家。
 
 手动安装是自己装 Forge 或 Fabric，再把客户端 jar 放进 `mods` 文件夹。适合已经在用其他启动器、或想把客户端加进现有模组配置的玩家。
 
@@ -30,9 +31,9 @@
 
 不需要。Nova 只依赖 Fabric Loader。Edge 只依赖 Forge 1.8.9。
 
-## beta 版本是什么意思
+## 为什么有些测试版的版本号更高
 
-Edge 和 Nova 目前都是 beta 版本：功能还在打磨，可能有影响体验的问题，更新节奏也比较快。遇到问题去对应仓库的 GitHub Issue 反馈，附上版本号和复现步骤。重要的配置建议先导出备份。
+历史版本保留原来的编号。例如 Nova 1.0.3-beta.2 早于最终版 1.0.0。请在 [Modrinth](https://modrinth.com/mod/fpsmaster/versions) 或 [CurseForge](https://www.curseforge.com/minecraft/mc-mods/fpsmaster/files) 选择 Release，并检查游戏版本、加载器和文件名。
 
 ## Edge 和 Nova 的许可证为什么不一样
 
@@ -48,7 +49,7 @@ Edge 采用 GPL-3.0，Nova 和启动器采用 MIT，这是各仓库自己的选�
 
 ## Intel 核显能用 Nova 吗
 
-能启动，但体验没有保证。Nova 的客户端界面在 Nvidia 和 AMD 显卡上支持 GPU 加速；检测到 Intel 核显时会自动关闭加速、改用软件渲染，游戏照常运行，但界面流畅度可能下降，官方也没有针对核显做完整测试。追求稳定体验建议用独立显卡，或玩 Edge（1.8.9）。
+Intel 核显未完成真机验证，可能无法显示 Web UI。建议先保留原实例与配置，另建实例测试。
 
 ## Intel Mac 怎么办
 
@@ -58,12 +59,6 @@ Edge 采用 GPL-3.0，Nova 和启动器采用 MIT，这是各仓库自己的选�
 
 不能给出保证。每个服务器对第三方客户端的态度不同，反作弊的判定规则也不公开。上某个服务器之前，先看它的规则，拿不准就问服务器管理。
 
-## 游戏出问题了怎么反馈
+## 游戏出问题了怎么办
 
-按出问题的组件去对应仓库提 Issue：
-
-- 启动器：[fpsmaster-launcher](https://github.com/FPSMasterTeam/fpsmaster-launcher/issues)
-- Edge：[fpsmaster-edge](https://github.com/FPSMasterTeam/fpsmaster-edge/issues)
-- Nova：[fpsmaster-nova](https://github.com/FPSMasterTeam/fpsmaster-nova/issues)
-
-写清楚版本号、系统、复现步骤，最好附日志和截图。
+项目已归档，不再受理新的 Issue。先核对游戏版本、加载器和 Java 版本，再用独立实例排除模组冲突。已知问题见 [启动器](https://github.com/FPSMasterTeam/FPSMaster/blob/main/launcher/KNOWN_ISSUES.md)、[Edge](https://github.com/FPSMasterTeam/FPSMaster/blob/main/clients/edge/KNOWN_ISSUES.md) 和 [Nova](https://github.com/FPSMasterTeam/FPSMaster/blob/main/clients/nova/KNOWN_ISSUES.md)。

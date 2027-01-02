@@ -38,7 +38,7 @@ export default defineConfig({
           text: '开发者',
           items: [
             { text: '总览', link: '/dev/' },
-            { text: '参与贡献', link: '/dev/contributing' },
+            { text: '在 Fork 中开发', link: '/dev/contributing' },
             { text: '构建 Edge', link: '/dev/edge' },
             { text: '构建 Nova', link: '/dev/nova' },
           ],
@@ -67,11 +67,6 @@ export default defineConfig({
     },
 
     socialLinks: [{ icon: 'github', link: 'https://github.com/FPSMasterTeam/FPSMaster' }],
-
-    editLink: {
-      pattern: 'https://github.com/FPSMasterTeam/FPSMaster/edit/main/docs/docs/:path',
-      text: '在 GitHub 上编辑此页',
-    },
 
     search: {
       provider: 'local',

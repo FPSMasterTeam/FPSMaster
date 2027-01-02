@@ -1,11 +1,8 @@
-# 参与贡献
+# 在自己的 Fork 中继续开发
 
-## 开始前
+[原仓库](https://github.com/FPSMasterTeam/FPSMaster)已归档，不接收新的 Issue 和 Pull Request。可以按[模块许可](/about/licenses)创建自己的 Fork。以下流程供在 Fork 中协作时参考。
 
-1. 在[开发者总览](/dev/)中选择模块。
-2. 搜索已有 Issue 和 Pull Request，避免重复实现。
-3. 大功能、公共 API 调整和跨模块改动先开 Issue。说明目标、边界和兼容性影响。
-4. 小范围修复可以直接提交 Pull Request，但要写出复现方式。
+先在[开发者总览](/dev/)中选择模块，查看已有实现和历史讨论。
 
 不要在 Edge 模块实现现代 Minecraft 多版本框架。不要把 Nova 的玩法逻辑建立在 Fabric API 事件上。跨客户端通用能力应先判断是否属于 Prism、Cadence 或 mcef-nova。
 

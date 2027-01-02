@@ -1,5 +1,7 @@
 # 许可证
 
+公开范围包括 Edge、Nova、启动器、Extreme 原型、Prism、Cadence、mcef-nova 和文档。账号服务、管理后台和官网源码保留在私有仓库。各模块授权以[主仓库许可清单](https://github.com/FPSMasterTeam/FPSMaster/blob/main/LICENSES.md)及其对应文件为准。
+
 FPSMaster 各模块使用不同许可证。引用、修改或分发前，以对应模块目录的 `LICENSE` 为准。
 
 ## 项目列表

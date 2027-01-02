@@ -21,7 +21,7 @@ GitHub 上已有 [`v1.0.0` 实验构建](https://github.com/FPSMasterTeam/FPSMas
 | `fpsmaster_ext` | 扩展加载与宿主实现 |
 | `fpsmaster_ext_api` | 原生扩展的公开 ABI |
 
-这些模块会继续调整。不要把当前网络和物理行为当作已完成兼容实现。
+这些模块按停更时的状态保留。不要把当前网络和物理行为当作已完成兼容实现。
 
 ## 运行演示
 

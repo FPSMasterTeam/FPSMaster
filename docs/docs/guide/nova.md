@@ -1,6 +1,6 @@
 # Nova
 
-FPSMaster Nova 是基于 Fabric 的多版本客户端。一个项目覆盖多个 Minecraft 版本，功能思路和 Edge 一致。当前公开版本 v1.0.2-beta.1，处于 beta 阶段。
+FPSMaster Nova 是基于 Fabric 的多版本客户端。一个项目覆盖多个 Minecraft 版本，功能思路和 Edge 一致。最终版为 **1.0.0**。
 
 Nova 采用 MIT 许可证，源码在 [fpsmaster-nova](https://github.com/FPSMasterTeam/FPSMaster/tree/main/clients/nova)。想参与开发，见[构建 Nova](/dev/nova)。
 
@@ -13,22 +13,21 @@ Nova 采用 MIT 许可证，源码在 [fpsmaster-nova](https://github.com/FPSMas
 | 1.21.1 | 支持 |
 | 1.21.8 | 支持 |
 | 1.21.11 | 支持 |
-| 26.2 | 可运行，部分渲染能力还在适配 |
+| 26.2 | 支持，需 JDK 25 |
 
 每个游戏版本有单独的 jar，下载时认准文件名里的游戏版本号。
 
 ## 运行要求与已知限制
 
-- Windows 和 macOS 已测试。Linux 未测试，能不能跑不保证。
-- 显卡方面：Nvidia 和 AMD 显卡支持客户端界面的 GPU 加速；Intel 核显没有加速支持，界面会自动改用软件渲染——客户端仍可启动和游玩，但界面流畅度和体验没有保证。
+- 六个版本在 Apple 芯片 macOS 上做过启动和进世界验证。Windows、Linux 和 Intel 核显未完成同等验收。
+- 初次启动需联网下载 CEF 原生组件。Windows 和 Linux 支持共享纹理加速，macOS 采用 CPU 路径。
 - 不支持 Android。
 - Java 版本要求跟随对应的原版 Minecraft。
 
 ## 下载
 
-- [官网](https://fpsmaster.top)
-- [Modrinth](https://modrinth.com/mod/fpsmaster)（和 Edge 同一个项目页，按游戏版本选 Nova 的构建）
-- [GitHub Releases](https://github.com/FPSMasterTeam/fpsmaster-nova/releases)
+- [GitHub 最终版](https://github.com/FPSMasterTeam/FPSMaster-Nova/releases/tag/v1.0.0)
+- [Modrinth](https://modrinth.com/mod/fpsmaster/versions) 和 [CurseForge](https://www.curseforge.com/minecraft/mc-mods/fpsmaster/files) · 选择与游戏版本匹配的 Fabric 正式版
 
 也可以用 [FPSMaster 启动器](/guide/launcher)，它自带 Nova 预设实例，启动前选游戏版本即可。
 
@@ -76,21 +75,11 @@ Nova 的模块同样分四类。名称和用途与 Edge 大体对应，按你在
 - `.set <模块> <选项> <值>`：修改模块选项。
 - `.bind <模块> <按键|none>`：绑定快捷键。
 - `.config`：管理配置方案。
-- `.telemetry status`：查看匿名数据上报的当前状态。
-- `.telemetry on` / `.telemetry off`：开启或关闭匿名数据上报。
 
 ## 账号与饰品
 
-主菜单支持添加微软账号或离线账号。登录 FPSMaster 账号后可以预览和穿戴披风、龙翼背饰等饰品，不登录不影响正常游玩。
-
-## 匿名使用数据
-
-Nova 的匿名数据上报默认关闭。用 `.telemetry on` 开启，`.telemetry off` 关闭，`.telemetry status` 查看当前状态。上报内容是匿名使用数据，不包含明文账号信息。
+最终版支持微软正版账号和本地离线账号，无需 FPSMaster 账号。内置龙翼，也可以导入披风、鞘翅和翅膀贴图。饰品只在本机显示。旧版的商城和匿名使用数据上报已移除。
 
 ## 与 Via 系列共存
 
-Nova 可以和 ViaFabric 或 ViaFabricPlus 一起安装，用来连接其他版本的服务器。Nova 不自带它们，需要的话自己装进 mods 文件夹。
-
-## 出问题了？
-
-去 [fpsmaster-nova 的 Issue 页](https://github.com/FPSMasterTeam/fpsmaster-nova/issues)反馈。写清楚游戏版本、Nova 版本、系统和显卡型号，最好带上日志。
+最终版没有完整验证 ViaFabric 或 ViaFabricPlus 的兼容性。遇到异常请先在只装 Nova 的新实例中对比，详见[已知限制](https://github.com/FPSMasterTeam/FPSMaster/blob/main/clients/nova/KNOWN_ISSUES.md)。
